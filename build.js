@@ -346,4 +346,24 @@ write(
 write(path.join(DIST, "search-index.json"), JSON.stringify(searchIndex));
 write(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
-console.log(`Built ${urls.length} pages (${posts.length} posts) -> dist/`);
+// Optional sub-folder hosting (e.g. GitHub Pages at /bishwajit/): BASE_PATH=/bishwajit node build.js
+// Rewrites root-relative links in the built files so they work under that folder.
+const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+function rebase(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { rebase(f); continue; }
+    const ext = path.extname(e.name);
+    if (![".html", ".css", ".js", ".json"].includes(ext)) continue;
+    let s = fs.readFileSync(f, "utf8");
+    const before = s;
+    s = s.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`);
+    if (ext === ".html" || ext === ".js") s = s.replace(/\b(href|src|action|poster)=(["'])\/(?!\/)/g, `$1=$2${BASE}/`);
+    if (ext === ".js") s = s.replace(/(['"`])\/(search-index\.json)/g, `$1${BASE}/$2`);
+    if (ext === ".json") s = s.replace(/"url":"\/(?!\/)/g, `"url":"${BASE}/`);
+    if (s !== before) fs.writeFileSync(f, s);
+  }
+}
+if (BASE) rebase(DIST);
+
+console.log(`Built ${urls.length} pages (${posts.length} posts) -> dist/${BASE ? ` (base path ${BASE})` : ""}`);
