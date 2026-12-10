@@ -796,3 +796,84 @@ body.inner .svc#ai-search .chip-s { background: rgba(255, 255, 255, 0.1); color:
   .sh-badge { display: none; }
   .sh-social { top: auto; bottom: 20px; right: 20px; transform: none; display: flex; gap: 10px; }
 }
+/* Tablets: compact hero (2026-12-10) */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .sh-banner { min-height: 400px; }
+  .sh-banner-card { margin-block: 30px; max-width: 50%; }
+  .sh-banner .sh-signals { gap: 6px; }
+  .sh-banner .sh-signals li { gap: 6px; padding: 4px 10px 4px 4px; font-size: 0.8rem; }
+  .sh-banner .sh-signals .ic { width: 22px; height: 22px; }
+  .sh-banner .sh-signals .ic svg, .sh-banner .sh-signals .tick { width: 12px; height: 12px; }
+  .sh-banner-card h1 { margin-top: 12px; font-size: clamp(1.7rem, 3.8vw, 2.2rem); }
+  .sh-banner-card p { margin-top: 10px; font-size: 0.94rem; line-height: 1.5; }
+  .sh-banner .sh-actions { margin-top: 16px; gap: 10px 16px; }
+  .sh-banner-card .btn { padding: 10px 16px; font-size: 0.92rem; }
+  .sh-banner .sh-ghost { font-size: 0.92rem; }
+}
+
+/* Dark theme: navy-tinted palette instead of flat grey, so cards and panels stand apart (2026-12-10) */
+:root[data-theme="dark"] {
+    --bg: #0a1020; --paper: #0f1729; --soft: #17213a; --ink: #eef2f8; --muted: #a7b2c6;
+    --line: rgba(150, 172, 212, 0.18); --blue: #9fbbea; --blue-dark: #c9d8f2; --accent-text: #c9d8f2;
+    --card: rgba(23, 33, 56, 0.78); --glass-edge: rgba(160, 186, 232, 0.16); --glass: rgba(15, 23, 41, 0.86);
+    --head-bg: rgba(10, 16, 32, 0.8); --navy: #16244a; --navy-ink: #b7c6e6;
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1020; --paper: #0f1729; --soft: #17213a; --ink: #eef2f8; --muted: #a7b2c6;
+    --line: rgba(150, 172, 212, 0.18); --blue: #9fbbea; --blue-dark: #c9d8f2; --accent-text: #c9d8f2;
+    --card: rgba(23, 33, 56, 0.78); --glass-edge: rgba(160, 186, 232, 0.16); --glass: rgba(15, 23, 41, 0.86);
+    --head-bg: rgba(10, 16, 32, 0.8); --navy: #16244a; --navy-ink: #b7c6e6;
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Phones: shorter home page. Long stacks become swipeable rows, secondary text is trimmed (2026-12-10) */
+@media (max-width: 600px) {
+  .home-pro { --sec-pad: 44px; --head-gap: 22px; }
+  .home-pro .sec-title, .home-pro .p-sec h2 { font-size: 1.85rem; }
+
+  /* Swipe rows: services and guides */
+  .home-pro .hs-grid, .home-pro .gd { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  .home-pro .hs-grid::-webkit-scrollbar, .home-pro .gd::-webkit-scrollbar { display: none; }
+  .home-pro .hs-grid > *, .home-pro .gd > * { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+  .home-pro .gd .s-story, .home-pro .gd .s-story:first-child { display: flex; flex-direction: column; grid-column: auto; }
+  .home-pro .gd .s-story img { height: auto; aspect-ratio: 16 / 9; }
+  .home-pro .gd .s-story p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .home-pro .hs-more, .home-pro .gd-side p { display: none; }
+  .home-pro .hs-more { display: flex; margin-top: 8px; }
+
+  /* Experience */
+  .home-pro .xp-why li { font-size: 0.95rem; }
+  .home-pro .xp-photo img { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+  .home-pro .xp-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .home-pro .xp-facts > div { display: block; padding: 0; border: 0; }
+  .home-pro .xp-facts dt { font-size: 0.74rem; }
+  .home-pro .xp-facts dd { font-size: 0.88rem; }
+
+  /* AI search: drop the chat illustration, points become a tight 2-column grid */
+  .home-pro .aip-chat { display: none; }
+  .home-pro .aip { padding: 26px 20px; border-radius: 24px; }
+  .home-pro .aip-pts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
+  .home-pro .aip-pts li { padding: 12px; gap: 8px; }
+  .home-pro .aip-pts li > span:not(.aip-ic) { display: none; }
+  .home-pro .aip-pts li b { font-size: 0.86rem; line-height: 1.3; }
+  .home-pro .aip-pts li:last-child { grid-column: 1 / -1; }
+
+  /* How I work: 2x2 grid of short cards */
+  .home-pro .pw-steps { grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 0; }
+  .home-pro .pw-steps::before { display: none; }
+  .home-pro .pw-step { padding: 16px 14px; }
+  .home-pro .pw-step p { display: none; }
+  .home-pro .pw-n { font-size: 2rem; }
+  .home-pro .pw-ic { width: 34px; height: 34px; }
+  .home-pro .pw-step h3 { font-size: 1rem; margin-top: 10px; }
+  .home-pro .pw-time { padding: 20px 18px; }
+
+  /* Free tools: 2-column tiles */
+  .home-pro .p-tools4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home-pro .p-tool { padding: 16px 14px; }
+  .home-pro .p-tool > span:not(.n) { display: none; }
+  .home-pro .p-tool b { font-size: 0.95rem; }
+}
