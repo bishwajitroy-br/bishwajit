@@ -1,0 +1,42 @@
+/* Laptop sizing: smaller type scale, tighter spacing, so a whole section fits on screen. Loaded last. */
+@media (min-width: 900px) {
+  html { font-size: clamp(12.5px, 0.7vw + 3px, 15px); }
+  body { line-height: 1.6; }
+  .section { padding-block: 60px; }
+  .hero { padding-block: 36px 52px; }
+  .page-head { padding-block: 44px 16px; }
+  .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+  .page-title { font-size: clamp(2.3rem, 4.6vw, 3.4rem); }
+  h2.sec-title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .hero .role { margin-top: 18px; font-size: 1.15rem; }
+  .hero .lede, .page-head .lede { font-size: 1.1rem; margin-top: 14px; }
+  .btn-row { margin-top: 24px; }
+  .connect { margin-top: 22px; }
+  .portrait { width: min(100%, 380px); }
+  .portrait-wrap { padding-bottom: 64px; }
+  .cards, .work, .posts, .plans { margin-top: 32px; gap: 18px; }
+  .steps { margin-top: 32px; }
+  .card, .service, .plan, .case-copy, .panel { padding: 24px; }
+  .section.peach .two > div, .two.cardy > div { padding: 28px; }
+  .work-img { height: 150px; }
+  .work-body { padding: 16px 18px; }
+  .strip { padding-block: 20px; }
+  .meet { padding: 22px 32px 22px 22px; }
+  .meet .portrait { max-width: 230px; }
+  .cta-band { padding: 32px 36px; }
+  .faq { margin-top: 28px; }
+  .faq summary { padding: 16px 52px 16px 20px; }
+  .site-head { padding-block: 12px; }
+  .site-foot { padding-block: 44px 24px; }
+  .service h2 { font-size: 1.5rem; }
+  .service { gap: 18px 36px; }
+  .services-list { gap: 18px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  html { font-size: clamp(12px, 0.6vw + 3px, 13.5px); }
+  .section { padding-block: 44px; }
+  .hero { padding-block: 24px 36px; }
+  .portrait { width: min(100%, 300px); }
+  .portrait-wrap { padding-bottom: 56px; }
+  .gut { padding-left: max(20px, calc((100% - 1040px) / 2)); padding-right: max(20px, calc((100% - 1040px) / 2)); }
+}

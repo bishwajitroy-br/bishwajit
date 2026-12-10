@@ -1,0 +1,65 @@
+---
+title: Title Tag and Meta Description Checker
+description: Free tool to check title tag and meta description length and pixel width, with a Google-style search result preview for desktop and mobile.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">Title &amp; meta checker</h1>
+  <p class="lede">Type your title and description to see the length, pixel width and how it may look in Google.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="field"><label for="url">Page URL</label><input id="url" value="https://example.com/services/seo/"></div>
+    <div class="field"><label for="title">Title tag</label><input id="title" placeholder="Technical SEO Services | Example Co">
+      <div class="meter"><i id="tm"></i></div><p class="count" id="tc"></p></div>
+    <div class="field"><label for="desc">Meta description</label><textarea id="desc" placeholder="Describe the page in a sentence or two."></textarea>
+      <div class="meter"><i id="dm"></i></div><p class="count" id="dc"></p></div>
+    <div class="tabs" role="group" aria-label="Preview type">
+      <button type="button" id="bd" aria-pressed="true">Desktop</button>
+      <button type="button" id="bm" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="serp" id="serp">
+      <div class="u" id="su"></div><div class="t" id="st"></div><div class="d" id="sd"></div>
+    </div>
+    <p class="notice">Google decides what to show and may rewrite titles and descriptions. Pixel limits are estimates: about 580px for titles and about 920px (desktop) or 680px (mobile, two lines) for descriptions. Use this as a guide, not a rule.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Paste or type your page URL, title and meta description.</li><li>Watch the length and pixel bars. Red means it's likely to be cut off.</li><li>Switch between desktop and mobile previews.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Google may rewrite titles and descriptions, so treat this as a guide.</li><li>Pixel width matters more than character count, because letters differ in width.</li><li>Write for people first. Include your main topic early in the title.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/search-operators/">Search operators</a><a href="/tools/seo-checklist/">SEO checklist</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = document.createElement("canvas").getContext("2d");
+  function px(text, font) { cv.font = font; return Math.round(cv.measureText(text).width); }
+  var mode = "desktop";
+  function host(u) { try { var x = new URL(u); return x.hostname + x.pathname.replace(/\/$/, "").split("/").filter(Boolean).map(function (s) { return " › " + s; }).join(""); } catch (e) { return u; } }
+  function render() {
+    var t = $("title").value, d = $("desc").value;
+    var tp = px(t, "20px Arial"), dpx = px(d, "14px Arial");
+    var tMax = 580, dMax = mode === "desktop" ? 920 : 680;
+    $("tc").textContent = t.length + " characters · ~" + tp + "px of " + tMax + "px" + (tp > tMax ? " — likely truncated" : "");
+    $("tm").style.width = Math.min(100, tp / tMax * 100) + "%"; $("tm").className = tp > tMax ? "over" : "";
+    $("dc").textContent = d.length + " characters · ~" + dpx + "px of " + dMax + "px" + (dpx > dMax ? " — likely truncated" : "");
+    $("dm").style.width = Math.min(100, dpx / dMax * 100) + "%"; $("dm").className = dpx > dMax ? "over" : "";
+    $("su").textContent = host($("url").value);
+    $("st").textContent = t || "Your page title will appear here";
+    var sd = $("sd");
+    sd.textContent = d || "Your meta description will appear here.";
+    $("serp").style.maxWidth = mode === "desktop" ? "652px" : "380px";
+    $("st").style.whiteSpace = mode === "desktop" ? "nowrap" : "normal";
+    sd.style.cssText = mode === "desktop" ? "" : "display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden";
+  }
+  ["url", "title", "desc"].forEach(function (id) { $(id).addEventListener("input", render); });
+  function setMode(m) { mode = m; $("bd").setAttribute("aria-pressed", m === "desktop"); $("bm").setAttribute("aria-pressed", m === "mobile"); render(); }
+  $("bd").addEventListener("click", function () { setMode("desktop"); });
+  $("bm").addEventListener("click", function () { setMode("mobile"); });
+  render();
+})();
+</script>

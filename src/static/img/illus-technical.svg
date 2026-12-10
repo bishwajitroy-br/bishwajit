@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-label="Browser window with a site health checklist and speed gauge">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6dbe1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+<rect width="420" height="280" fill="url(#bg)"/>
+<circle cx="350" cy="50" r="70" fill="#fff" opacity=".18"/><circle cx="50" cy="250" r="80" fill="#fff" opacity=".14"/>
+<g transform="translate(46 34)">
+<rect width="238" height="176" rx="14" fill="#fff"/>
+<path d="M0 14a14 14 0 0 1 14-14h210a14 14 0 0 1 14 14v22H0z" fill="#f3f4f6"/>
+<circle cx="18" cy="18" r="4.5" fill="#2b3a52"/><circle cx="33" cy="18" r="4.5" fill="#94a3b8"/><circle cx="48" cy="18" r="4.5" fill="#e4e9f0"/>
+<rect x="68" y="11" width="150" height="14" rx="7" fill="#fff"/>
+<g fill="none" stroke="#2b3a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 62l5 5 9-10"/><path d="M22 92l5 5 9-10"/><path d="M22 122l5 5 9-10"/></g>
+<rect x="50" y="57" width="120" height="9" rx="4.5" fill="#d7dade"/><rect x="50" y="87" width="150" height="9" rx="4.5" fill="#d7dade"/><rect x="50" y="117" width="100" height="9" rx="4.5" fill="#d7dade"/>
+<circle cx="31" cy="152" r="7" fill="none" stroke="#e0a52e" stroke-width="3"/><path d="M31 148v5" stroke="#e0a52e" stroke-width="3" stroke-linecap="round"/><rect x="50" y="147" width="84" height="9" rx="4.5" fill="#d7dade"/>
+</g>
+<g transform="translate(250 96)">
+<rect width="132" height="130" rx="16" fill="#fff" stroke="#2b3a52" stroke-opacity=".12"/>
+<path d="M24 92a42 42 0 0 1 84 0" fill="none" stroke="#f3f4f6" stroke-width="12" stroke-linecap="round"/>
+<path d="M24 92a42 42 0 0 1 70-31.4" fill="none" stroke="#2b3a52" stroke-width="12" stroke-linecap="round"/>
+<text x="66" y="92" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="22" fill="#1f2937">Fast</text>
+<rect x="30" y="106" width="72" height="8" rx="4" fill="#d7dade"/>
+</g>
+<g transform="translate(300 28) rotate(25)"><path d="M0 22l22-22 10 10-22 22z" fill="#2b3a52"/><circle cx="8" cy="34" r="8" fill="#1e293b"/></g>
+</svg>

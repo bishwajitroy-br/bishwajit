@@ -1,0 +1,70 @@
+---
+title: robots.txt Generator
+description: Free robots.txt generator. Add disallow and allow rules, a sitemap URL and optional AI crawler blocks, then copy or download the file.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">robots.txt generator</h1>
+  <p class="lede">Build a clean robots.txt file in a minute. Nothing leaves your browser.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="field"><label for="dis">Disallow (one path per line)</label><textarea id="dis" placeholder="/admin/&#10;/cart/&#10;/search"></textarea><p class="hint">Paths crawlers should not visit, for example /admin/. Leave blank to allow everything.</p></div>
+    <div class="field"><label for="alw">Allow exceptions (optional, one path per line)</label><textarea id="alw" placeholder="/admin/public/"></textarea></div>
+    <div class="field"><label for="sm">Sitemap URL(s) (one per line)</label><textarea id="sm" placeholder="https://example.com/sitemap.xml" style="min-height:70px"></textarea></div>
+    <div class="field"><label>Block AI training and search crawlers (optional)</label>
+      <div class="grid2" id="bots" style="margin-top:6px"></div>
+      <p class="hint">Blocking these is your choice. It may affect whether AI tools can use your content.</p></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="tool-actions">
+      <button class="btn" id="copy" type="button">Copy</button>
+      <button class="btn btn-ghost" id="dl" type="button">Download robots.txt</button>
+    </div>
+    <p class="ok" id="msg" role="status"></p>
+    <p class="notice">robots.txt asks well-behaved crawlers not to crawl a path. It is not security, and a blocked page can still appear in search if other sites link to it. To keep a page out of results, use a noindex tag or password protection.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>List the paths you want crawlers to stay out of, one per line.</li><li>Add your sitemap URL and any optional AI crawler blocks.</li><li>Copy the text or download it, then upload it to your site's root as robots.txt.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>robots.txt is a request, not security. Don't use it to hide private pages.</li><li>A blocked page can still appear in results if other sites link to it. Use noindex to keep a page out.</li><li>Never block the CSS or JavaScript files that pages need to render.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/seo-checklist/">SEO checklist</a><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var bots = [["GPTBot", "OpenAI GPTBot"], ["ChatGPT-User", "ChatGPT-User"], ["Google-Extended", "Google-Extended"], ["ClaudeBot", "ClaudeBot"], ["PerplexityBot", "PerplexityBot"], ["CCBot", "Common Crawl"]];
+  bots.forEach(function (b) {
+    var l = document.createElement("label"); l.style.cssText = "font-weight:400;text-transform:none;letter-spacing:0;display:flex;gap:8px;align-items:center";
+    var c = document.createElement("input"); c.type = "checkbox"; c.value = b[0]; c.style.width = "auto";
+    c.addEventListener("change", build);
+    l.appendChild(c); l.appendChild(document.createTextNode(b[1])); $("bots").appendChild(l);
+  });
+  function lines(id) { return $(id).value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }
+  function build() {
+    var out = ["User-agent: *"];
+    var dis = lines("dis"), alw = lines("alw");
+    if (!dis.length) out.push("Disallow:");
+    dis.forEach(function (p) { out.push("Disallow: " + p); });
+    alw.forEach(function (p) { out.push("Allow: " + p); });
+    document.querySelectorAll("#bots input:checked").forEach(function (c) { out.push("", "User-agent: " + c.value, "Disallow: /"); });
+    var sm = lines("sm"); if (sm.length) { out.push(""); sm.forEach(function (u) { out.push("Sitemap: " + u); }); }
+    var t = out.join("\n") + "\n";
+    $("out").textContent = t; return t;
+  }
+  ["dis", "alw", "sm"].forEach(function (id) { $(id).addEventListener("input", build); });
+  $("copy").addEventListener("click", function () {
+    var t = build();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("msg").textContent = "Copied."; }, function () { $("msg").textContent = "Select the text above and copy it."; });
+  });
+  $("dl").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([build()], { type: "text/plain" })); a.download = "robots.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  build();
+})();
+</script>

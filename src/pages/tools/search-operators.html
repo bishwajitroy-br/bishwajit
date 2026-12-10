@@ -1,0 +1,93 @@
+---
+title: Google Search Operator Builder
+description: Free tool to build Google search queries with site:, inurl:, intitle:, filetype: and exact-match operators. Copy or open the query in Google.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">Search operator builder</h1>
+  <p class="lede">Fill in what you know. The query builds as you type.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="grid2">
+      <div class="field"><label for="site">site: (domain or path)</label><input id="site" placeholder="example.com/blog"></div>
+      <div class="field"><label for="kw">Keyword or exact phrase</label><input id="kw" placeholder="technical seo"></div>
+      <div class="field"><label for="intitle">intitle:</label><input id="intitle" placeholder="guide"></div>
+      <div class="field"><label for="inurl">inurl:</label><input id="inurl" placeholder="blog"></div>
+      <div class="field"><label for="ft">filetype:</label>
+        <select id="ft"><option value="">Any</option><option>pdf</option><option>xlsx</option><option>docx</option><option>pptx</option><option>csv</option></select></div>
+      <div class="field"><label for="ex">Exclude words (comma separated)</label><input id="ex" placeholder="jobs, news"></div>
+    </div>
+    <div class="field"><label><input type="checkbox" id="exact" style="width:auto;margin-right:8px">Wrap the keyword in quotes (exact match)</label></div>
+    <div class="out" id="out" aria-live="polite">Your query will appear here.</div>
+    <div class="tool-actions">
+      <button class="btn" id="copy" type="button">Copy query</button>
+      <a class="btn btn-ghost" id="go" href="#" target="_blank" rel="noopener" style="color:var(--blue)">Search on Google</a>
+      <button class="btn btn-ghost" id="clear" type="button" style="color:var(--blue)">Clear</button>
+    </div>
+    <p class="ok" id="msg" role="status"></p>
+  </div>
+
+  <div class="prose" style="margin-top:40px">
+    <h2>Quick presets</h2>
+    <p>Click a preset to fill the form. Replace <code>example.com</code> with your domain.</p>
+    <p id="presets"></p>
+    <p>New to operators? Read <a href="/blog/google-search-operators-for-seo/">Google search operators every SEO should know</a>.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Type the domain you want to check into <strong>site:</strong>.</li><li>Add a keyword, a word to find in the title or URL, or a file type.</li><li>Copy the query or open it in Google.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Operators are a quick check, not a complete picture. Use Search Console for official data.</li><li>Google doesn't guarantee operator results are complete.</li><li>Quotes make an exact match and a minus sign excludes a word.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/google-search-operators-for-seo/">Read the guide</a><a href="/tools/serp-preview/">Title checker</a><a href="/tools/seo-checklist/">SEO checklist</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var f = { site: $("site"), kw: $("kw"), intitle: $("intitle"), inurl: $("inurl"), ft: $("ft"), ex: $("ex"), exact: $("exact") };
+  function q(v) { return /\s/.test(v) ? '"' + v + '"' : v; }
+  function build() {
+    var p = [];
+    var kw = f.kw.value.trim();
+    if (f.site.value.trim()) p.push("site:" + f.site.value.trim().replace(/^https?:\/\//, ""));
+    if (kw) p.push(f.exact.checked ? '"' + kw + '"' : kw);
+    if (f.intitle.value.trim()) p.push("intitle:" + q(f.intitle.value.trim()));
+    if (f.inurl.value.trim()) p.push("inurl:" + q(f.inurl.value.trim()));
+    if (f.ft.value) p.push("filetype:" + f.ft.value);
+    f.ex.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (w) { p.push("-" + q(w)); });
+    var s = p.join(" ");
+    $("out").textContent = s || "Your query will appear here.";
+    $("go").href = s ? "https://www.google.com/search?q=" + encodeURIComponent(s) : "#";
+    return s;
+  }
+  Object.keys(f).forEach(function (k) { f[k].addEventListener("input", build); f[k].addEventListener("change", build); });
+  $("copy").addEventListener("click", function () {
+    var s = build();
+    if (!s) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { $("msg").textContent = "Copied."; }, function () { $("msg").textContent = "Select the query above and copy it."; });
+  });
+  $("clear").addEventListener("click", function () { Object.keys(f).forEach(function (k) { if (f[k].type === "checkbox") f[k].checked = false; else f[k].value = ""; }); $("msg").textContent = ""; build(); });
+  var presets = [
+    ["Indexed pages", { site: "example.com" }],
+    ["Soft 404s", { site: "example.com", intitle: "page not found" }],
+    ["Parameter URLs", { site: "example.com", inurl: "?" }],
+    ["PDFs", { site: "example.com", ft: "pdf" }],
+    ["Blog guides", { site: "example.com", inurl: "blog", intitle: "guide" }],
+    ["Brand mentions", { kw: "brand name", exact: true, ex: "example.com" }]
+  ];
+  presets.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-ghost"; b.textContent = p[0]; b.style.cssText = "color:var(--blue);margin:0 8px 8px 0;padding:8px 14px";
+    b.addEventListener("click", function () {
+      Object.keys(f).forEach(function (k) { if (f[k].type === "checkbox") f[k].checked = !!p[1][k]; else f[k].value = p[1][k] || ""; });
+      build();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    $("presets").appendChild(b);
+  });
+  build();
+})();
+</script>

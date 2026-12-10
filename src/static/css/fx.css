@@ -1,0 +1,39 @@
+/* Interactive glass: parallax blobs, cursor glow, card tilt and spotlight, button ripple. Loaded last. */
+@property --sa { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* Background parallax: each blob moves with the pointer and the scroll position */
+.fluid { --px: 0; --py: 0; --sy: 0; }
+.fluid i:nth-child(1) { translate: calc(var(--px) * 46px) calc(var(--py) * 34px + var(--sy) * -140px); }
+.fluid i:nth-child(2) { translate: calc(var(--px) * -62px) calc(var(--py) * -42px + var(--sy) * 120px); }
+.fluid i:nth-child(3) { translate: calc(var(--px) * 38px) calc(var(--py) * -56px + var(--sy) * -90px); }
+.fluid::after { translate: calc(var(--px) * -30px) calc(var(--py) * 30px + var(--sy) * 100px); }
+.fx-glow { position: absolute; left: 0; top: 0; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.4s; will-change: transform;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 38%, transparent) 0%, color-mix(in srgb, var(--blue) 14%, transparent) 40%, transparent 70%); filter: blur(24px); }
+.fx-glow.on { opacity: 0.85; }
+:root[data-theme="dark"] .fx-glow.on { opacity: 0.6; }
+
+/* Glass cards: spotlight that follows the pointer, and a gentle 3D tilt */
+.fx-card { transition: transform 0.18s ease-out, box-shadow 0.25s, border-color 0.25s, --sa 0.3s; --sa: 0; transform-style: preserve-3d; }
+.js .fx-card.fx-hot, .fx-card.fx-hot { --sa: 0.6; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); will-change: transform;
+  background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, var(--sa)), transparent 62%), linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%); }
+:root[data-theme="dark"] .fx-card.fx-hot { --sa: 0.12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-card.fx-hot { --sa: 0.12; } }
+.fx-card.fx-hot { box-shadow: 0 24px 50px color-mix(in srgb, var(--blue) 22%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+
+/* Buttons: ripple and magnetic pull */
+.btn { position: relative; overflow: hidden; }
+.btn.fx-mag { transform: translate(var(--bx, 0), var(--by, 0)); }
+.fx-rip { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45); transform: scale(0); animation: rip 0.65s ease-out forwards; pointer-events: none; }
+.btn-ghost .fx-rip { background: color-mix(in srgb, var(--blue) 30%, transparent); }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+
+/* Glass edge catches the cursor on the header and chips too */
+.site-head { transition: box-shadow 0.3s; }
+.fx-hot { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid i, .fluid::after { translate: none; }
+  .fx-glow { display: none; }
+  .fx-card.fx-hot { transform: none; }
+}
+@media (pointer: coarse) { .fx-glow { display: none; } }

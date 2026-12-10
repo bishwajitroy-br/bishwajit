@@ -1,0 +1,6 @@
+dist/
+drafts/
+.claude/
+node_modules/
+*.zip
+bishwajit-home.html

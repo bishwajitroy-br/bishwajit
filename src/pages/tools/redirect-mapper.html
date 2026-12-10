@@ -1,0 +1,75 @@
+---
+title: Redirect Map Builder
+description: Free 301 redirect map builder for site migrations. Paste old and new URLs, check for chains, loops and duplicates, and export for Netlify, Apache or Nginx.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">Redirect map builder</h1>
+  <p class="lede">Paste old and new URLs from a migration. The tool checks for common problems and writes redirect rules for your server.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="field"><label for="map">Old URL, then new URL (one pair per line, separated by a comma, tab or space)</label>
+      <textarea id="map" style="min-height:180px" placeholder="https://old.com/about-us, https://new.com/about/&#10;/services/seo.html /services/seo/&#10;/blog/post-1 /blog/post-one/"></textarea></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="field"><label for="fmt">Export format</label><select id="fmt"><option value="netlify">Netlify (_redirects)</option><option value="apache">Apache (.htaccess)</option><option value="nginx">Nginx</option></select></div>
+      <div class="field"><label for="code">Status code</label><select id="code"><option>301</option><option>302</option><option>308</option></select></div>
+    </div>
+    <div id="warn"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy rules</button></div>
+    <p class="ok" id="msg" role="status"></p>
+    <p class="notice">Old URLs on the same domain are converted to paths. Rules are written exactly as listed, so always test a sample on a staging site before going live, and keep the old URLs redirecting for at least a year.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Paste old and new URLs, one pair per line.</li><li>Pick your server format and status code.</li><li>Fix any warnings, then copy the rules into your server or hosting settings.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Point each old URL straight to its final destination to avoid chains.</li><li>Test a sample on a staging site before going live.</li><li>Keep redirects in place for at least a year after a migration.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#technical">Technical audit</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function path(u) { try { var x = new URL(u); return x.pathname + x.search; } catch (e) { return u; } }
+  function parse() {
+    return $("map").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+      var p = l.split(/[,\t ]+/).filter(Boolean);
+      return { raw: l, from: p[0], to: p[1] };
+    });
+  }
+  function build() {
+    var rows = parse(), warns = [], seen = {}, good = [];
+    rows.forEach(function (r, i) {
+      if (!r.to) { warns.push("Line " + (i + 1) + ": needs an old and a new URL."); return; }
+      var from = path(r.from), to = /^https?:\/\//i.test(r.to) ? r.to : r.to;
+      if (from.charAt(0) !== "/") { warns.push("Line " + (i + 1) + ": old URL should start with / or http(s)://."); return; }
+      if (seen[from]) { warns.push("Line " + (i + 1) + ": " + from + " is already redirected on line " + seen[from] + "."); return; }
+      seen[from] = i + 1;
+      if (from === path(to) && !/^https?:\/\//i.test(to) || from === to) warns.push("Line " + (i + 1) + ": redirects to itself.");
+      good.push({ from: from, to: to, line: i + 1 });
+    });
+    good.forEach(function (g) {
+      var next = seen[path(g.to)];
+      if (next && path(g.to) !== g.from) warns.push("Line " + g.line + ": " + g.to + " is itself redirected on line " + next + " (redirect chain). Point to the final URL.");
+    });
+    var code = $("code").value, fmt = $("fmt").value, out;
+    if (fmt === "netlify") out = good.map(function (g) { return g.from + "  " + g.to + "  " + code; });
+    else if (fmt === "apache") out = good.map(function (g) { return "Redirect " + code + " " + g.from + " " + g.to; });
+    else out = good.map(function (g) { return "rewrite ^" + g.from.replace(/[.?+*()[\]{}|^$\\]/g, "\\$&") + "$ " + g.to + (code === "302" ? " redirect;" : " permanent;"); });
+    $("out").textContent = out.length ? out.join("\n") : "Your rules will appear here.";
+    $("warn").innerHTML = warns.length ? '<div class="notice" style="border-left-color:#d93025"><strong>' + warns.length + " thing(s) to check</strong><ul style=\"margin-top:6px;list-style:disc;padding-left:1.2em\">" + warns.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>" : "";
+    return out.join("\n");
+  }
+  ["map", "fmt", "code"].forEach(function (id) { $(id).addEventListener("input", build); });
+  $("copy").addEventListener("click", function () {
+    var t = build(); if (!t) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("msg").textContent = "Copied."; }, function () { $("msg").textContent = "Select the rules above and copy them."; });
+  });
+  build();
+})();
+</script>

@@ -1,0 +1,93 @@
+---
+title: Schema JSON-LD Generator
+description: Free schema markup generator for LocalBusiness, FAQPage and Article structured data. Copy the JSON-LD and paste it into your page.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">Schema generator</h1>
+  <p class="lede">Pick a type, fill in the details and copy the JSON-LD into your page.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="tabs" role="group" aria-label="Schema type">
+      <button type="button" data-t="local" aria-pressed="true">LocalBusiness</button>
+      <button type="button" data-t="faq" aria-pressed="false">FAQPage</button>
+      <button type="button" data-t="article" aria-pressed="false">Article</button>
+    </div>
+    <div id="form"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy code</button></div>
+    <p class="ok" id="msg" role="status"></p>
+    <p class="notice">Only mark up information that is visible on the page. After adding it, test the page with Google's Rich Results Test. Schema doesn't guarantee rich results.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Choose LocalBusiness, FAQPage or Article.</li><li>Fill in the fields. The code updates as you type.</li><li>Copy it into the head or body of the page, then test it with Google's Rich Results Test.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Only mark up content that is visible on the page.</li><li>Schema helps search engines understand a page but doesn't guarantee rich results.</li><li>Keep details like name, address and phone identical to your site and profile.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#ai-search">AI search service</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var type = "local", faqs = [{ q: "", a: "" }];
+  var forms = {
+    local: [["name", "Business name"], ["url", "Website URL"], ["telephone", "Phone"], ["street", "Street address"], ["city", "City / suburb"], ["region", "State / region"], ["postcode", "Postcode"], ["country", "Country code (e.g. AU)"], ["hours", "Opening hours text (optional, e.g. Mo-Fr 09:00-17:00)"], ["sameAs", "Profile links (comma separated, optional)"]],
+    article: [["headline", "Headline"], ["url", "Article URL"], ["author", "Author name"], ["published", "Date published (YYYY-MM-DD)"], ["image", "Image URL (optional)"], ["publisher", "Publisher / site name"]]
+  };
+  function esc(s) { return String(s).replace(/"/g, "&quot;"); }
+  function draw() {
+    var h = "";
+    if (type === "faq") {
+      faqs.forEach(function (f, i) {
+        h += '<div class="faq-item"><div class="field"><label for="q' + i + '">Question ' + (i + 1) + '</label><input id="q' + i + '" data-i="' + i + '" data-k="q" value="' + esc(f.q) + '"></div><div class="field"><label for="a' + i + '">Answer</label><textarea id="a' + i + '" data-i="' + i + '" data-k="a">' + f.a.replace(/</g, "&lt;") + "</textarea></div></div>";
+      });
+      h += '<div class="tool-actions"><button class="btn btn-ghost" id="addq" type="button" style="color:var(--blue)">Add question</button></div>';
+    } else {
+      h = '<div class="grid2">' + forms[type].map(function (f) { return '<div class="field"><label for="f_' + f[0] + '">' + f[1] + '</label><input id="f_' + f[0] + '" data-k="' + f[0] + '"></div>'; }).join("") + "</div>";
+    }
+    $("form").innerHTML = h;
+    $("form").querySelectorAll("input,textarea").forEach(function (el) { el.addEventListener("input", onInput); });
+    var add = $("addq"); if (add) add.addEventListener("click", function () { faqs.push({ q: "", a: "" }); draw(); });
+    build();
+  }
+  var vals = { local: {}, article: {} };
+  function onInput(e) {
+    var el = e.target;
+    if (type === "faq") faqs[+el.dataset.i][el.dataset.k] = el.value; else vals[type][el.dataset.k] = el.value;
+    build();
+  }
+  function clean(o) { Object.keys(o).forEach(function (k) { var v = o[k]; if (v === "" || v == null || (typeof v === "object" && !Array.isArray(v) && !Object.keys(clean(v)).length)) delete o[k]; }); return o; }
+  function build() {
+    var v = vals[type], o;
+    if (type === "local") {
+      o = clean({ "@context": "https://schema.org", "@type": "LocalBusiness", name: v.name, url: v.url, telephone: v.telephone,
+        address: clean({ "@type": "PostalAddress", streetAddress: v.street, addressLocality: v.city, addressRegion: v.region, postalCode: v.postcode, addressCountry: v.country }),
+        openingHours: v.hours, sameAs: v.sameAs ? v.sameAs.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : "" });
+      if (o.address) o.address["@type"] = "PostalAddress";
+      if (o.sameAs && !o.sameAs.length) delete o.sameAs;
+    } else if (type === "article") {
+      o = clean({ "@context": "https://schema.org", "@type": "Article", headline: v.headline, mainEntityOfPage: v.url, image: v.image, datePublished: v.published,
+        author: v.author ? { "@type": "Person", name: v.author } : "", publisher: v.publisher ? { "@type": "Organization", name: v.publisher } : "" });
+    } else {
+      var items = faqs.filter(function (f) { return f.q.trim() && f.a.trim(); }).map(function (f) { return { "@type": "Question", name: f.q.trim(), acceptedAnswer: { "@type": "Answer", text: f.a.trim() } }; });
+      o = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items };
+    }
+    $("out").textContent = '<script type="application/ld+json">\n' + JSON.stringify(o, null, 2) + "\n<\/script>";
+  }
+  document.querySelectorAll("[data-t]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      type = b.dataset.t;
+      document.querySelectorAll("[data-t]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      $("msg").textContent = ""; draw();
+    });
+  });
+  $("copy").addEventListener("click", function () {
+    (navigator.clipboard ? navigator.clipboard.writeText($("out").textContent) : Promise.reject()).then(function () { $("msg").textContent = "Copied."; }, function () { $("msg").textContent = "Select the code above and copy it."; });
+  });
+  draw();
+})();
+</script>

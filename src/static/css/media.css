@@ -1,0 +1,73 @@
+/* Photo treatment and illustration placements. Loaded after theme.css. */
+
+/* Portrait photo: tidy crop, gentle teal grade, soft ring */
+/* The supplied photo is a circle, so it is shown in full (zoomed out) on a soft rounded-square tile, with its edge feathered into the background. */
+.portrait { border-radius: 34%; }
+.portrait::after { border-radius: inherit; z-index: 2; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.14); transform-origin: 50% 42%; filter: saturate(1.05) contrast(1.03); -webkit-mask-image: radial-gradient(circle closest-side, #000 84%, transparent 99%); mask-image: radial-gradient(circle closest-side, #000 84%, transparent 99%); }
+.portrait:has(img) { background: linear-gradient(150deg, #eceef0, #bac0c9 80%); }
+.portrait:has(img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(160deg, rgba(90, 108, 134, 0.16), rgba(52, 64, 81, 0.14)); mix-blend-mode: soft-light; pointer-events: none; }
+.meet .portrait { aspect-ratio: 1; border-radius: 30%; max-width: 250px; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.3); }
+.meet .portrait:has(img) { background: linear-gradient(150deg, #eceef0, #d2dae7 85%); }
+.meet .portrait::after { display: block; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.3); }
+
+/* Home service cards */
+.work-img { overflow: hidden; }
+.work-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.work-img .chip { z-index: 1; }
+
+/* Services page thumbnails */
+.svc-top .icon { display: none; }
+.svc-thumb { flex: none; width: 112px; height: 74px; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); }
+
+/* Blog images */
+.post-thumb { display: block; width: calc(100% + 52px); max-width: none; margin: -26px -26px 18px; height: 150px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.featured .fv { padding: 0; overflow: hidden; }
+.featured .fv img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+.post-hero { display: block; width: 100%; max-height: 340px; object-fit: cover; margin-top: 28px; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+@media (max-width: 600px) {
+  .svc-thumb { width: 84px; height: 56px; }
+  .post-thumb { width: calc(100% + 52px); }
+}
+
+/* About page: personal photos */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.gallery figure { margin: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--glass-edge, var(--line)); background: var(--card); box-shadow: var(--glass-shadow, none); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.6s ease; }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption { padding: 14px 18px; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 700px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } .gallery figure:hover img { transform: none; } }
+
+/* Photos as featured and in-body images: keep the subject in frame */
+img[src*="about-sunset"] { object-position: 53% 50%; }
+img[src*="about-rocks"] { object-position: 42% 55%; }
+.post-hero { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 420px; object-fit: cover; }
+.post-fig { margin: 2em 0; }
+.post-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; border: 1px solid var(--glass-edge, var(--line)); box-shadow: var(--glass-shadow, none); }
+.featured .fv img { object-fit: cover; }
+.post-thumb { object-fit: cover; }
+
+/* Home: seated photo in the hero, sunset photo beside the about content */
+.hx-photo .scene { margin: 0 0 0 auto; width: min(100%, 540px); border-radius: 26px; overflow: hidden; border: 1px solid var(--glass-edge, var(--line)); box-shadow: 0 30px 70px color-mix(in srgb, var(--blue) 22%, transparent); background: var(--card); }
+.hx-photo .scene img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 42% 55%; }
+.p-aside { display: grid; gap: 20px; }
+.p-photo { margin: 0; overflow: hidden; border-radius: 20px; border: 1px solid var(--glass-edge, var(--line)); background: var(--card); box-shadow: var(--glass-shadow, none); }
+.p-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 53% 50%; transition: transform 0.6s ease; }
+.p-photo:hover img { transform: scale(1.04); }
+.p-photo figcaption { padding: 12px 18px; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 1000px) { .hx-photo .scene { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .p-photo img { transition: none; } .p-photo:hover img { transform: none; } }
+
+/* Hero photo: tighter portrait crop on the subject, with the two cards below instead of over the picture */
+.hx-photo { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; justify-content: flex-end; }
+.hx-photo .scene { flex: 0 0 100%; width: min(100%, 420px); margin: 0 0 0 auto; aspect-ratio: 4 / 5; }
+.hx-photo .scene img { height: 100%; aspect-ratio: auto; transform: scale(1.75); transform-origin: 41% 78%; object-position: 41% 78%; }
+.hx-photo .hx-chip { position: static; inset: auto; margin: 0; }
+.hx-photo .hx-chip.a { order: 2; }
+.hx-photo .hx-chip.b { order: 3; }
+@media (max-width: 1000px) {
+  .hx-photo { justify-content: flex-start; }
+  .hx-photo .scene { margin-left: 0; width: min(100%, 420px); }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-label="Network of connected websites">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#8d98a8"/></linearGradient></defs>
+<rect width="420" height="280" fill="url(#bg)"/>
+<g stroke="#2b3a52" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"><path d="M210 140L90 70M210 140L330 66M210 140L96 214M210 140L338 212M90 70L40 140M330 66L384 130M338 212L384 130"/></g>
+<g fill="#fff"><circle cx="90" cy="70" r="26"/><circle cx="330" cy="66" r="24"/><circle cx="96" cy="214" r="24"/><circle cx="338" cy="212" r="28"/><circle cx="40" cy="140" r="16"/><circle cx="384" cy="130" r="16"/></g>
+<g fill="none" stroke="#2b3a52" stroke-width="2.6" stroke-linecap="round"><path d="M80 70h20M90 60v20"/><path d="M322 66h16"/><path d="M88 214h16M96 206v16"/><path d="M328 212h20M338 202v20"/></g>
+<circle cx="210" cy="140" r="46" fill="#2b3a52"/><circle cx="210" cy="140" r="58" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<path d="M198 148a10 10 0 0 0 14 0l8-8a10 10 0 0 0-14-14l-3 3M222 132a10 10 0 0 0-14 0l-8 8a10 10 0 0 0 14 14l3-3" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

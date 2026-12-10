@@ -1,0 +1,91 @@
+/* Richer SERP blocks: header rows, icon tiles, image carousel, story cards, process strip. Scoped to .serp-home. */
+.serp-home .s-wrap { padding-top: 36px; }
+.s-bh { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 52px 0 16px; }
+.s-bh:first-child { margin-top: 0; }
+.s-bh h2 { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; }
+.s-bh h2 i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--soft); color: var(--blue); }
+.s-bh h2 i svg { width: 18px; height: 18px; }
+.s-bh a { font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.s-bh a:hover { text-decoration: underline; }
+.s-block { margin-top: 0; }
+
+/* Quick answer: fact chips */
+.s-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.s-facts span { padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--blue-dark); font-size: 0.82rem; font-weight: 600; }
+:root[data-theme="dark"] .s-facts span { color: var(--blue); }
+
+/* Services: icon tiles */
+.s-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.s-tiles a { display: flex; gap: 14px; align-items: flex-start; padding: 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-decoration: none; color: var(--ink); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.s-tiles a:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px color-mix(in srgb, var(--blue) 14%, transparent); }
+.s-tiles i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--soft); color: var(--blue); transition: background 0.15s, color 0.15s; }
+.s-tiles a:hover i { background: var(--blue); color: #fff; }
+.s-tiles i svg { width: 22px; height: 22px; }
+.s-tiles b { display: block; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.02em; }
+.s-tiles span { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+
+/* Carousels */
+.s-scroll { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin-inline: -2px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.s-scroll::-webkit-scrollbar { height: 6px; }
+.s-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+.s-img { flex: 0 0 210px; scroll-snap-align: start; text-decoration: none; color: var(--ink); }
+.s-img img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); transition: transform 0.2s, box-shadow 0.2s; }
+.s-img:hover img { transform: translateY(-3px); box-shadow: 0 14px 28px color-mix(in srgb, var(--blue) 20%, transparent); }
+.s-img b { display: block; margin-top: 8px; font-weight: 600; font-size: 0.95rem; }
+.s-img span { color: var(--muted); font-size: 0.82rem; }
+.s-story { flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); text-decoration: none; color: var(--ink); transition: border-color 0.15s, transform 0.15s; }
+.s-story:hover { border-color: var(--blue); transform: translateY(-3px); }
+.s-story img { display: block; width: 100%; height: 140px; object-fit: cover; }
+.s-story div { padding: 14px 16px 16px; }
+.s-story small { color: var(--blue); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+.s-story b { display: block; margin-top: 6px; font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; }
+.s-story span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+/* Tool cards */
+.s-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.s-tools a { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--ink); transition: border-color 0.15s, background 0.15s; }
+.s-tools a:hover { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.s-tools i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--soft); color: var(--blue); font-style: normal; font-weight: 700; font-size: 0.8rem; }
+.s-tools b { display: block; font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+.s-tools span { color: var(--muted); font-size: 0.82rem; line-height: 1.35; display: block; }
+
+/* Process strip */
+.s-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+.s-steps div { padding: 20px 18px; border-right: 1px solid var(--line); position: relative; }
+.s-steps div:last-child { border-right: 0; }
+.s-steps em { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--blue); font-weight: 700; }
+.s-steps b { display: block; margin-top: 8px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; }
+.s-steps span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.s-steps div::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--blue); transition: width 0.3s; }
+.s-steps div:hover::after { width: 100%; }
+
+/* About result: timeline chips */
+.s-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.s-line span { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.85rem; line-height: 1.3; }
+.s-line b { display: block; color: var(--blue); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+/* Result cards: give each result a card feel */
+.serp-home .s-res.card-res { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.serp-home .s-res.card-res + .s-res.card-res { margin-top: 18px; }
+.s-dots { margin-left: auto; color: var(--muted); letter-spacing: 2px; font-weight: 700; }
+
+/* Hero: dotted pattern and floating chips */
+.s-hero { position: relative; overflow: hidden; }
+.s-hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--blue) 22%, transparent) 1.2px, transparent 1.4px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%); pointer-events: none; }
+.s-hero > * { position: relative; }
+.s-suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px auto 0; max-width: 760px; }
+.s-suggest a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 0.85rem; text-decoration: none; color: var(--ink); }
+.s-suggest a:hover { border-color: var(--blue); color: var(--blue); }
+
+@media (max-width: 1000px) {
+  .s-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-steps div:nth-child(2) { border-right: 0; }
+  .s-steps div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .s-tiles, .s-tools { grid-template-columns: minmax(0, 1fr); }
+  .s-story { flex-basis: 78%; }
+  .s-img { flex-basis: 62%; }
+  .serp-home .s-res.card-res { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .s-tiles a, .s-img img, .s-story, .s-steps div::after { transition: none; } }

@@ -1,0 +1,112 @@
+---
+title: Technical SEO Checklist
+description: A free, printable technical SEO checklist covering crawling, indexing, speed, on-page, structured data and AI search. Progress is saved in your browser.
+---
+<section class="page-head gut">
+  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
+  <h1 class="poster page-title">Technical SEO checklist</h1>
+  <p class="lede">Tick items off as you go. Your progress saves in this browser, and you can print the list or save it as a PDF.</p>
+</section>
+<section class="gut section tool" style="padding-top:8px">
+  <div class="panel" style="margin-top:0">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="tool-actions">
+      <button class="btn" id="print" type="button">Print or save as PDF</button>
+      <button class="btn btn-ghost" id="reset" type="button">Reset checklist</button>
+    </div>
+    <p class="notice">This is a starting point, not an audit. Every site is different, so treat the items as prompts to investigate. Want a proper review? <a href="/contact/">Get in touch</a>.</p>
+  </div>
+</section>
+<section class="gut section tool guide">
+  <div class="two">
+    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Work through each group and tick items as you confirm them.</li><li>Your progress saves in this browser automatically.</li><li>Print the list or save it as a PDF to share with your team.</li></ol></div>
+    <div class="gcard reveal"><h2>Good to know</h2><ul><li>It's a prompt list, not an audit. Some items won't apply to every site.</li><li>Start with crawling and indexing, because problems there block everything else.</li><li>Progress is stored only on this device and browser.</li></ul></div>
+  </div>
+  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/tools/robots-generator/">robots.txt generator</a><a href="/services/#technical">Technical audit</a></div>
+</section>
+<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+
+<script>
+(function () {
+  var groups = [
+    ["Crawling and indexing", [
+      ["robots.txt is reachable and doesn't block important pages or CSS/JS", "Check yoursite.com/robots.txt"],
+      ["An XML sitemap exists, lists only indexable URLs and is submitted in Search Console", ""],
+      ["Important pages return 200 and are indexable (no stray noindex)", ""],
+      ["No long redirect chains or redirect loops", "Aim for one hop"],
+      ["Duplicate URLs use canonical tags correctly", "www/non-www, http/https, trailing slash, parameters"],
+      ["Search Console shows no unexpected spikes in errors or excluded pages", ""]
+    ]],
+    ["Speed and mobile", [
+      ["Core Web Vitals pass for key templates (LCP, INP, CLS)", "Use the Search Console report and PageSpeed Insights"],
+      ["Images are compressed, correctly sized and lazy-loaded below the fold", ""],
+      ["The site works well on mobile (tap targets, readable text, no horizontal scroll)", ""],
+      ["The site is served over HTTPS with no mixed content", ""]
+    ]],
+    ["On-page", [
+      ["Each page has a unique, descriptive title tag", "Roughly 50-60 characters is a good guide"],
+      ["Each page has a meta description written for clicks", ""],
+      ["Each page has one clear H1 and a sensible heading structure", ""],
+      ["Important pages are linked internally with descriptive anchor text", ""],
+      ["Images have helpful alt text", ""],
+      ["Thin and duplicate pages are merged, improved or removed", ""]
+    ]],
+    ["Structured data", [
+      ["Relevant schema is added (Organization, LocalBusiness, Article, FAQ, Product as appropriate)", ""],
+      ["Schema validates in Google's Rich Results Test and matches visible page content", ""]
+    ]],
+    ["Local and AI search", [
+      ["Google Business Profile is complete and matches your website's name, address and phone", ""],
+      ["Key pages answer common questions clearly near the top (answer-first)", ""],
+      ["Your brand, services and locations are described consistently across the site", ""],
+      ["Analytics and Search Console are set up and tracking key actions", ""]
+    ]]
+  ];
+  var KEY = "seo-checklist-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  var list = document.getElementById("list"), total = 0, id = 0;
+  groups.forEach(function (g) {
+    var wrap = document.createElement("div"); wrap.className = "check-group";
+    var h = document.createElement("h2"); h.textContent = g[0]; wrap.appendChild(h);
+    g[1].forEach(function (it) {
+      id++; total++;
+      var key = "i" + id;
+      var label = document.createElement("label"); label.className = "check-item";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!state[key]; cb.dataset.key = key;
+      var span = document.createElement("span"); span.textContent = it[0];
+      if (it[1]) { var sm = document.createElement("small"); sm.textContent = it[1]; span.appendChild(sm); }
+      label.appendChild(cb); label.appendChild(span); wrap.appendChild(label);
+    });
+    list.appendChild(wrap);
+  });
+  function update() {
+    var done = list.querySelectorAll("input:checked").length;
+    document.getElementById("bar").style.width = (done / total * 100) + "%";
+    document.getElementById("count").textContent = done + " of " + total + " done";
+  }
+  list.addEventListener("change", function (e) {
+    if (e.target.dataset && e.target.dataset.key) {
+      state[e.target.dataset.key] = e.target.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {}
+      update();
+    }
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    list.querySelectorAll("input").forEach(function (c) { c.checked = false; });
+    state = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+    update();
+  });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  update();
+})();
+</script>
+<style>
+@media print {
+  .site-head, .site-foot, .sticky-cta, .tool-actions, .notice, .page-head .lede { display: none !important; }
+  .panel { box-shadow: none; border: 0; padding: 0; }
+  body { background: #fff; color: #000; }
+}
+</style>
