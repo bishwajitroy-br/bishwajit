@@ -358,7 +358,7 @@ function rebase(dir) {
     let s = fs.readFileSync(f, "utf8");
     const before = s;
     s = s.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`);
-    if (ext === ".html" || ext === ".js") s = s.replace(/\b(href|src|action|poster)=(["'])\/(?!\/)/g, `$1=$2${BASE}/`);
+    if (ext === ".html" || ext === ".js") s = s.replace(/\b(href|src|srcset|action|poster)=(["'])\/(?!\/)/g, `$1=$2${BASE}/`);
     if (ext === ".js") s = s.replace(/(['"`])\/(search-index\.json)/g, `$1${BASE}/$2`);
     if (ext === ".json") s = s.replace(/"url":"\/(?!\/)/g, `"url":"${BASE}/`);
     if (s !== before) fs.writeFileSync(f, s);
