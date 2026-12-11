@@ -1,33 +1,41 @@
 ---
 title: Technical SEO Checklist
 description: A free, printable technical SEO checklist covering crawling, indexing, speed, on-page, structured data and AI search. Progress is saved in your browser.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Technical SEO checklist</h1>
-  <p class="lede">Tick items off as you go. Your progress saves in this browser, and you can print the list or save it as a PDF.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Technical SEO checklist</span></nav>
+  <h1 class="page-title">Technical SEO checklist</h1>
+  <p class="lede">Work through the basics, one tick at a time. Your progress saves in this browser.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div id="list"></div>
-    <div class="tool-actions">
-      <button class="btn" id="print" type="button">Print or save as PDF</button>
-      <button class="btn btn-ghost" id="reset" type="button">Reset checklist</button>
-    </div>
-    <p class="notice">This is a starting point, not an audit. Every site is different, so treat the items as prompts to investigate. Want a proper review? <a href="/contact/">Get in touch</a>.</p>
-  </div>
-</section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Work through each group and tick items as you confirm them.</li><li>Your progress saves in this browser automatically.</li><li>Print the list or save it as a PDF to share with your team.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>It's a prompt list, not an audit. Some items won't apply to every site.</li><li>Start with crawling and indexing, because problems there block everything else.</li><li>Progress is stored only on this device and browser.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/tools/robots-generator/">robots.txt generator</a><a href="/services/#technical">Technical audit</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw tw-list gut">
+  <div id="list"></div>
+  <aside class="panel tw-out" aria-label="Your progress">
+    <h2 class="tw-pt">Your progress</h2>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="tool-actions"><button class="btn" id="print" type="button">Print or save as PDF</button><button class="btn btn-ghost" id="reset" type="button">Start over</button></div>
+  </aside>
+</section>
+
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Work through each group and tick items as you confirm them.</li><li>Your progress saves in this browser automatically.</li><li>Print the list or save it as a PDF to share with your team.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>It's a prompt list, not an audit. Some items won't apply to every site.</li><li>Start with crawling and indexing, because problems there block everything else.</li><li>Progress is stored only on this device and browser.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/tools/robots-generator/">robots.txt generator</a><a href="/services/#technical">Technical audit</a></nav>
+
+{{HELLO}}
+<style>
+@media print {
+  .site-head, .site-foot, .sticky-cta, .tool-actions, .tw-guide, .tw-next, .hello-box, .crumbs, .page-head .lede { display: none !important; }
+  .check-group, .panel { box-shadow: none !important; border: 0 !important; padding: 0 !important; background: none !important; }
+  .tw { display: block !important; }
+  body { background: #fff !important; color: #000; }
+}
+</style>
 <script>
 (function () {
   var groups = [
@@ -103,10 +111,3 @@ description: A free, printable technical SEO checklist covering crawling, indexi
   update();
 })();
 </script>
-<style>
-@media print {
-  .site-head, .site-foot, .sticky-cta, .tool-actions, .notice, .page-head .lede { display: none !important; }
-  .panel { box-shadow: none; border: 0; padding: 0; }
-  body { background: #fff; color: #000; }
-}
-</style>

@@ -56,8 +56,8 @@
 .strip { display: block; padding: 0; border: 0; overflow: hidden; background: var(--bg); position: relative; margin-top: -8px; }
 .marquee { display: flex; width: max-content; animation: slide 36s linear infinite; padding-block: 22px; }
 .marquee:hover { animation-play-state: paused; }
-.marquee span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
-.marquee span::after { content: "\2726"; color: var(--blue); font-size: 0.9rem; }
+.marquee span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+.marquee span::after { content: "\2726"; color: var(--blue); font-size: 0.96rem; }
 .marquee span:nth-child(even) { color: var(--accent-text); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -65,14 +65,14 @@
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 8px auto 0; background: linear-gradient(135deg, var(--deep), var(--deep2)); border-radius: 24px; color: #fff; overflow: hidden; box-shadow: 0 24px 60px rgba(21, 26, 32, 0.28); }
 .stats div { padding: 28px 24px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.1); }
 .stats div:last-child { border-right: 0; }
-.stats b { display: block; font: 400 clamp(2.6rem, 5vw, 4rem)/1 "Instrument Serif", Georgia, serif; font-style: italic; background: linear-gradient(90deg, #cbd5e1, var(--pop)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stats span { display: block; margin-top: 6px; color: #c4c8cd; font-size: 0.95rem; }
+.stats b { display: block; font: 700 clamp(2.6rem, 5vw, 4rem)/1 var(--font); font-style: normal; background: linear-gradient(90deg, #cbd5e1, var(--pop)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats span { display: block; margin-top: 6px; color: #c4c8cd; font-size: 1rem; }
 
 /* Highlighter marker on key words */
 .mark { background: linear-gradient(transparent 62%, rgba(255, 210, 74, 0.7) 62%); padding: 0 0.12em; margin: 0 -0.05em; border-radius: 2px; }
 
 /* Section headings: bolder */
-h2.sec-title { font-weight: 600; letter-spacing: -0.04em; }
+h2.sec-title { font-weight: 600; letter-spacing: -0.015em; }
 .tag { padding: 5px 12px; background: var(--soft); border-radius: 999px; }
 .alt .tag, .center .tag { background: var(--soft); }
 

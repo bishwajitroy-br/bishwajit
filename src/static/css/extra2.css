@@ -1,5 +1,5 @@
 /* Page polish: serif accent, about hero, service icons, info cards, blog grid. */
-.serif-em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--blue); font-size: 1.08em; letter-spacing: -0.02em; }
+.serif-em { font-family: var(--font); font-style: normal; font-weight: 700; color: var(--blue); font-size: 1em; letter-spacing: -0.015em; }
 .about-hero .hero-grid { align-items: center; }
 .about-hero .chips { margin-top: 36px; }
 .about-hero .page-title { font-size: clamp(2.6rem, 6vw, 4.4rem); }
@@ -16,7 +16,7 @@
 .info-card { display: flex; gap: 16px; align-items: flex-start; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
 a.info-card:hover { border-color: var(--blue); color: var(--ink); }
 .info-card h3 { font-size: 1.1rem; }
-.info-card p, .info-card ol { margin-top: 6px; color: var(--muted); font-size: 0.97rem; }
+.info-card p, .info-card ol { margin-top: 6px; color: var(--muted); font-size: 1rem; }
 .info-card ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: 4px; }
 .info-card .icon { flex: none; }
 
@@ -25,7 +25,7 @@ a.info-card:hover { border-color: var(--blue); color: var(--ink); }
 .tiles .icon { margin-bottom: 14px; }
 .author { display: flex; align-items: center; gap: 16px; margin-top: 48px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); max-width: 40rem; }
 .author .av { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(145deg, #e4e9f0, #94a3b8); color: #fff; font-weight: 700; }
-.author p { font-size: 0.97rem; color: var(--muted); line-height: 1.5; }
+.author p { font-size: 1rem; color: var(--muted); line-height: 1.5; }
 .author strong { color: var(--ink); }
 .author a { font-weight: 600; }
 .related { margin-top: 56px; }

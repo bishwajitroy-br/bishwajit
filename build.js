@@ -98,6 +98,10 @@ const NAV = [
 function layout({ title, description, urlPath, body, bodyClass = "", jsonld = "", ogType = "website" }) {
   const full = title === SITE.name ? title : `${title} | ${SITE.name}`;
   const canonical = SITE.url + urlPath;
+  // Picture shown when the page is shared. Made by og-images.js; posts without one use the default.
+  const postSlug = (urlPath.match(/^\/blog\/([^/]+)\/$/) || [])[1];
+  const ogName = postSlug && fs.existsSync(path.join(SRC, "static/img/og", postSlug + ".png")) ? postSlug : "default";
+  const ogImage = `${SITE.url}/img/og/${ogName}.png`;
   const nav =
     NAV.filter(([href]) => href !== "/contact/")
       .map(([href, label]) => `<a href="${href}"${urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`)
@@ -114,11 +118,16 @@ function layout({ title, description, urlPath, body, bodyClass = "", jsonld = ""
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogName === "default" ? SITE.name + ", SEO specialist" : title)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..700&display=swap">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/extra.css">
 <link rel="stylesheet" href="/css/extra2.css">
@@ -158,23 +167,26 @@ ${jsonld}
 ${body}
 </main>
 <footer class="site-foot gut">
-  <div>
-    <p class="poster foot-big">Let's get you found.</p>
-    <a class="btn btn-peach" href="/contact/">Start a conversation</a>
-    <form class="news" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
-      <input type="hidden" name="form-name" value="newsletter">
-      <p hidden><label>Don't fill this out <input name="bot-field"></label></p>
-      <label class="sr" for="news-email">Email for new SEO notes and tools</label>
-      <input id="news-email" name="email" type="email" required placeholder="Email for new SEO notes and tools" autocomplete="email">
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
+  <div class="ft-me">
+    <a class="ft-name" href="/">Bishwajit Roy</a>
+    <p>SEO help for Google, Maps and AI search, explained in plain English.</p>
+    <div class="ft-links">
+      <a href="/contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Message me</a>
+      <a href="${SITE.linkedin}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.8 2.67 4.8 6.14V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4z"/></svg>LinkedIn</a>
+    </div>
   </div>
-  <div class="foot-cols">
-    <div><p class="tag">Pages</p>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div>
-    <div><p class="tag">Who I help</p>${FOR.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div>
-    <div><p class="tag">Elsewhere</p><div class="foot-social"><a href="${SITE.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.8 2.67 4.8 6.14V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4z"/></svg></a></div><a href="/sitemap.xml">Sitemap</a></div>
-  </div>
-  <p class="small">&copy; ${new Date().getFullYear()} Bishwajit Roy. Based in Dhaka, Bangladesh. Working with businesses in Australia and worldwide.</p>
+  <nav class="ft-nav" aria-label="Footer">
+    <div class="ft-pages"><p>Pages</p><div>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div></div>
+    <div><p>Who I help</p><div>${FOR.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div></div>
+  </nav>
+  <form class="ft-news" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
+    <input type="hidden" name="form-name" value="newsletter">
+    <p hidden><label>Don't fill this out <input name="bot-field"></label></p>
+    <label class="ft-lab" for="news-email">SEO notes by email</label>
+    <p>New guides and free tools, when I publish them.</p>
+    <div class="ft-field"><input id="news-email" name="email" type="email" required placeholder="Your email" autocomplete="email"><button class="btn" type="submit">Subscribe</button></div>
+  </form>
+  <div class="ft-end"><span>&copy; ${new Date().getFullYear()} Bishwajit Roy. Based in Dhaka, working worldwide.</span><a href="/sitemap.xml">Sitemap</a></div>
 </footer>
 <a class="sticky-cta btn" href="/contact/">Let's talk &nearr;</a>
 </body>
@@ -237,10 +249,10 @@ const postCards = posts
   .map((p) => `<a class="s-story" href="/blog/${p.slug}/"><img src="${imgFor(p)}" alt="" width="420" height="280" loading="lazy"><div><small>${esc(p.tags[0] || "Guide")} &middot; ${fmtDate(p.date)}</small><b>${esc(p.title)}</b><span>${esc(p.description)}</span></div></a>`)
   .join("");
 
-const postCards3 = posts
-  .slice(0, 3)
-  .map((p) => `<a class="s-story" href="/blog/${p.slug}/"><img src="${imgFor(p)}" alt="" width="420" height="280" loading="lazy"><div><small>${esc(p.tags[0] || "Guide")} &middot; ${fmtDate(p.date)}</small><b>${esc(p.title)}</b><span>${esc(p.description)}</span></div></a>`)
-  .join("");
+const helloHtml = fs.readFileSync(path.join(SRC, "partials", "hello.html"), "utf8").trim();
+
+const guideCard = (p, latest) => `<a class="gd-card" href="/blog/${p.slug}/" data-tags="${esc(p.tags.join("|"))}"><span class="gd-img"><img src="${imgFor(p)}" alt="" width="420" height="280" loading="lazy">${latest ? '<em>Latest</em>' : ''}</span><span class="gd-txt"><span class="gd-tag">${esc(p.tags[0] || "Guide")}</span><b>${esc(p.title)}</b><span class="gd-meta">${fmtDate(p.date)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>`;
+const postCards3 = posts.slice(0, 3).map((p, i) => guideCard(p, i === 0)).join("");
 
 const latestHtml = posts
   .slice(0, 3)
@@ -249,14 +261,14 @@ const latestHtml = posts
   )
   .join("");
 
-const approachHtml = fs.readFileSync(path.join(SRC, "partials", "approach.html"), "utf8");
+
 
 // Pages
 const pagesDir = path.join(SRC, "pages");
 for (const file of walk(pagesDir).filter((f) => f.endsWith(".html"))) {
   const rel = path.relative(pagesDir, file).replace(/\\/g, "/");
   const fm = frontMatter(fs.readFileSync(file, "utf8"));
-  fm.body = fm.body.split("{{APPROACH}}").join(approachHtml);
+  fm.body = fm.body.split("{{HELLO}}").join(helloHtml);
   const meta = fm.meta;
   // Drop your photo at src/static/img/bishwajit.jpg (or .png) and it shows automatically.
   const photoFile = ["bishwajit.jpg", "bishwajit.png"].find((n) => fs.existsSync(path.join(SRC, "static", "img", n)));
@@ -274,6 +286,21 @@ for (const file of walk(pagesDir).filter((f) => f.endsWith(".html"))) {
   }
 }
 
+// Share links: plain links, so no third-party scripts or tracking.
+const SHARE = [
+  ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=URL", '<path d="M4.500 3A1.750 1.750 0 1 1 4.500 6.500 1.750 1.750 0 0 1 4.500 3zM3 8.500h3V21H3zM9 8.500h2.900v1.700c.6-1 1.800-2 3.700-2 3.900 0 4.400 2.600 4.400 5.700V21h-3v-6.200c0-1.600-.1-3.200-2-3.200s-2.600 1.400-2.600 3.100V21H9z"/>'],
+  ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=URL", '<path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.600 1.600-1.600h1.600V3.300C16.400 3.200 15.500 3 14.400 3c-2.400 0-4.100 1.500-4.100 4.200v2.600H7.500V13h2.800v8z"/>'],
+  ["X", "https://twitter.com/intent/tweet?url=URL&text=TITLE", '<path d="M17.500 3h3.100l-6.800 7.800L21.800 21h-6.300l-4.900-6.400L5 21H1.900l7.300-8.300L1.500 3h6.400l4.400 5.900zm-1.100 16.200h1.700L7 4.700H5.200z"/>'],
+  ["WhatsApp", "https://wa.me/?text=TITLE%20URL", '<path fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" d="M3.500 20.500l1.300-4.600a8.500 8.500 0 1 1 3.300 3.200z"/><path d="M9.300 7.300c-.3-.5-.5-.5-.8-.5-.6 0-1.600.7-1.600 2.100 0 2.600 3.900 7 7.400 7 1.600 0 2.600-1.100 2.600-2.100 0-.4-.1-.5-.4-.6l-1.900-.9c-.3-.1-.5-.1-.7.2l-.8 1c-.2.2-.3.2-.6.1-1.500-.7-2.600-1.600-3.400-3-.1-.3-.1-.4.1-.6l.6-.7c.1-.2.1-.4 0-.6z"/>'],
+  ["Email", "mailto:?subject=TITLE&body=URL", '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 5.500h17v13h-17zM4 6.500l8 6 8-6"/>'],
+];
+const shareHtml = (p, url, cls) => {
+  const fill = (u) => esc(u.replace("URL", encodeURIComponent(url)).replace("TITLE", encodeURIComponent(p.title)));
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  return `<div class="share ${cls}" role="group" aria-label="Share this guide"><b>Share this guide</b><div>${SHARE.map(([n, u, d]) => `<a href="${fill(u)}" title="${n === "Email" ? "Share by email" : "Share on " + n}" aria-label="${n === "Email" ? "Share by email" : "Share on " + n}"${n === "Email" ? "" : ' target="_blank" rel="noopener"'}>${svg(d)}</a>`).join("")}<button type="button" data-copy="${esc(url)}" title="Copy link" aria-label="Copy link">${svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/>')}</button></div><span class="share-ok" role="status"></span></div>`;
+};
+const shareJs = `<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var u=b.dataset.copy,m=b.closest(".share").querySelector(".share-ok");(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent="Link copied"},function(){prompt("Copy this link:",u)}).then(function(){setTimeout(function(){m.textContent=""},2500)})})});</script>`;
+
 // Post pages
 for (const p of posts) {
   const urlPath = `/blog/${p.slug}/`;
@@ -284,55 +311,71 @@ for (const p of posts) {
     headline: p.title,
     description: p.description,
     datePublished: p.date,
+    image: `${SITE.url}/img/og/${fs.existsSync(path.join(SRC, "static/img/og", p.slug + ".png")) ? p.slug : "default"}.png`,
     author: { "@type": "Person", name: SITE.name, url: SITE.url + "/about/" },
     mainEntityOfPage: SITE.url + urlPath,
   })}</script>`;
-  const body = `<article class="post gut">
-  <p class="tag"><a href="/blog/">&larr; Blog</a></p>
-  <h1 class="poster post-title">${esc(p.title)}</h1>
-  <p class="meta">${fmtDate(p.date)} &middot; ${mins} min read &middot; By Bishwajit Roy${p.tags.length ? " &middot; " + p.tags.map(esc).join(", ") : ""}</p>
-  <img class="post-hero" src="${imgFor(p)}" alt="" width="420" height="280">
-  <div class="prose">
-${p.html}
+  // Give each section an id for the contents list; "1. Title" becomes a number badge.
+  const toc = [];
+  const prose = p.html.replace(/<h2>(.*?)<\/h2>/g, (_, t) => {
+    const [, n, label] = t.match(/^(?:(\d+)\.\s)?(.*)$/);
+    const id = label.replace(/<[^>]+>|&[a-z0-9#]+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    toc.push(`<li><a href="#${id}">${label}</a></li>`);
+    return `<h2 id="${id}">${n ? `<span class="po-n">${n}</span>` : ""}${label}</h2>`;
+  });
+  const others = posts.filter((o) => o.slug !== p.slug).slice(0, 3);
+  const body = `<article class="po">
+  <header class="page-head gut po-head">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
+      ${p.tags.length ? `<p class="po-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+      <h1 class="page-title">${esc(p.title)}</h1>
+      <p class="lede">${esc(p.description)}</p>
+      <p class="po-by"><img src="/img/bishwajit.jpg" alt="" width="46" height="46"><span><b>Bishwajit Roy</b><span><time datetime="${p.date}">${fmtDate(p.date)}</time> &middot; ${mins} min read</span></span></p>
+    </div>
+    <img class="po-pic" src="${imgFor(p)}" alt="" width="420" height="280" fetchpriority="high">
+  </header>
+  <div class="po-grid gut">
+    <aside class="po-side" aria-label="About this guide">
+      <details class="po-toc" open><summary>In this guide</summary><ol>${toc.join("")}</ol></details>
+      ${shareHtml(p, SITE.url + urlPath, "share-side")}
+    </aside>
+    <div class="po-main">
+      <div class="prose">
+${prose}
+      </div>
+      ${shareHtml(p, SITE.url + urlPath, "share-end")}
+      <div class="po-end">
+        ${p.tool ? `<aside class="po-card po-try"><span class="po-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.200 5.200L3.500 17.500l3 3 6-6a4 4 0 0 0 5.200-5.200l-2.700 2.700-2.500-.5-.5-2.500z"/></svg></span><b>Try it yourself</b><p>${esc(p.toolText || "Try the free tool that goes with this post.")}</p><a class="btn" href="${p.tool}">Open the free tool</a></aside>` : ""}
+        <div class="po-card po-me"><span class="hello-pic"><img src="/img/bishwajit.jpg" alt="" width="56" height="56" loading="lazy"></span><b>Got a question?</b><p>I'm Bishwajit, and I write these notes from my day-to-day SEO work. If anything is unclear, just ask.</p><a class="btn" href="/contact/">Ask me</a></div>
+      </div>
+    </div>
   </div>
-  ${p.tool ? `<aside class="callout"><p class="tag">Free tool</p><p>${esc(p.toolText || "Try the free tool that goes with this post.")}</p><a class="btn" href="${p.tool}">Open the tool</a></aside>` : ""}
-  <div class="author"><span class="av">BR</span><p><strong>Bishwajit Roy</strong><br>SEO specialist helping businesses get found on Google, the map pack and in AI answers. <a href="/contact/">Work with me</a></p></div>
-  ${(() => {
-    const others = posts.filter((o) => o.slug !== p.slug).slice(0, 2);
-    return others.length
-      ? `<div class="related"><h2>Keep reading</h2><div class="blog-grid">${others
-          .map((o) => `<a class="post-card" href="/blog/${o.slug}/"><span class="chip-s">${fmtDate(o.date)}</span><h3>${esc(o.title)}</h3><p>${esc(o.description)}</p><span class="more">Read more &rarr;</span></a>`)
-          .join("")}</div></div>`
-      : "";
-  })()}
-</article>`;
-  write(path.join(DIST, "blog", p.slug, "index.html"), layout({ title: p.title, description: p.description, urlPath, body, jsonld: ld, ogType: "article" }));
+</article>
+${others.length ? `<section class="po-more gut"><h2>Keep reading</h2><div class="gd">${others.map((o) => guideCard(o)).join("")}</div></section>` : ""}
+<script>(function(){var d=document.querySelector(".po-toc"),m=matchMedia("(max-width:980px)");function f(){d.open=!m.matches}f();m.addEventListener("change",f);var L=[].slice.call(d.querySelectorAll("a")),H=L.map(function(a){return document.getElementById(a.hash.slice(1))});L.forEach(function(a){a.addEventListener("click",function(){if(m.matches)d.open=false})});function u(){var k=-1;H.forEach(function(h,i){if(h.getBoundingClientRect().top<170)k=i});L.forEach(function(a,i){if(i===k)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}addEventListener("scroll",u,{passive:true});u()})();</script>${shareJs}`;
+  write(path.join(DIST, "blog", p.slug, "index.html"), layout({ title: p.title, description: p.description, urlPath, body, bodyClass: "inner", jsonld: ld, ogType: "article" }));
   urls.push({ loc: urlPath, lastmod: p.date });
   searchIndex.push({ title: p.title, description: p.description, url: urlPath, type: "Guide", tags: p.tags.join(" ") });
 }
 
 const tagList = [...new Set(posts.flatMap((p) => p.tags))];
-const tagChips = (p) => (p.tags.length ? `<div class="post-tags">${p.tags.map((t) => `<span class="chip-s navy">${esc(t)}</span>`).join("")}</div>` : "");
-const [featuredPost, ...restPosts] = posts;
-const featured = featuredPost
-  ? `<a class="featured" href="/blog/${featuredPost.slug}/" data-tags="${esc(featuredPost.tags.join("|"))}"><div class="fv"><img src="${imgFor(featuredPost)}" alt="" width="420" height="280"></div><div class="fb"><span class="chip-s">Latest &middot; ${fmtDate(featuredPost.date)}</span><h2>${esc(featuredPost.title)}</h2><p>${esc(featuredPost.description)}</p><span class="more">Read the post &rarr;</span></div></a>`
-  : "";
-const list = restPosts
-  .map(
-    (p) => `<a class="post-card" href="/blog/${p.slug}/" data-tags="${esc(p.tags.join("|"))}"><img class="post-thumb" src="${imgFor(p)}" alt="" width="420" height="280" loading="lazy">${tagChips(p)}<span class="chip-s">${fmtDate(p.date)}</span><h2 style="font-size:1.3rem;margin-top:14px">${esc(p.title)}</h2><p>${esc(p.description)}</p><span class="more">Read more &rarr;</span></a>`
-  )
+// Blog page: newest guide large, the rest as rows, with topic buttons.
+const list = posts
+  .map((p, i) => `<a class="bl${i === 0 ? " bl-top" : ""}" href="/blog/${p.slug}/" data-tags="${esc(p.tags.join("|"))}"><span class="bl-pic"><img src="${imgFor(p)}" alt="" width="420" height="280"${i > 2 ? ' loading="lazy"' : ""}></span><span class="bl-t"><span class="bl-tags">${i === 0 ? '<em>Newest</em>' : ""}<i>${esc(p.tags[0] || "Guide")}</i></span><h2>${esc(p.title)}</h2><span class="bl-d">${esc(p.description)}</span><span class="bl-m">${fmtDate(p.date)} &middot; ${Math.max(1, Math.round(p.words / 220))} min read</span></span></a>`)
   .join("\n");
-const filterJs = `<script>(function(){var b=document.querySelectorAll('.filters button'),c=document.querySelectorAll('[data-tags]'),f=document.querySelector('.featured');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var t=x.dataset.tag;c.forEach(function(e){var show=!t||e.dataset.tags.split('|').indexOf(t)>-1;e.hidden=!show;});});});})();</script>`;
+const filterJs = `<script>(function(){var b=document.querySelectorAll('.bl-f button'),c=document.querySelectorAll('[data-tags]'),s=document.getElementById('bl-n');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var t=x.dataset.tag,n=0;c.forEach(function(e){var show=!t||e.dataset.tags.split('|').indexOf(t)>-1;e.hidden=!show;if(show)n++});s.textContent=n+(n===1?' guide':' guides')+' shown'})})})();</script>`;
 write(
   path.join(DIST, "blog", "index.html"),
   layout({
     title: "SEO Blog",
     description: "Practical SEO notes on technical SEO, local search and AI search, plus free tools for SEOs.",
     urlPath: "/blog/",
-    body: `<section class="page-head gut"><span class="tag">Blog</span><h1 class="page-title">SEO <span class="serif-em">notes</span></h1><p class="lede">Practical write-ups on technical SEO, local search and AI search. Free tools to go with them live in the <a href="/tools/">tools section</a>.</p></section>
-<section class="gut" style="padding-bottom:8px"><div class="filters" role="group" aria-label="Filter posts by topic"><button type="button" aria-pressed="true" data-tag="">All</button>${tagList.map((t) => `<button type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>${featured}</section>
-<section class="gut section" style="padding-top:20px"><div class="blog-grid">${list}</div></section>${filterJs}
-<section class="section gut" style="padding-top:0"><div class="cta-band"><div><h2 class="poster">Want SEO help for your <span class="serif-em">business?</span></h2><p>Tell me about your site and goals. I'll suggest the simplest next step.</p></div><div class="btn-row"><a class="btn" href="/contact/">Get in touch</a><a class="btn btn-ghost" href="/tools/">Free tools</a></div></div></section>`,
+    bodyClass: "inner",
+    body: `<section class="page-head gut"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Blog</span></nav><h1 class="page-title">SEO <span class="serif-em">notes</span></h1><p class="lede">Short, plain-English guides you can use today. No jargon, and most take about two minutes to read.</p>
+<div class="bl-f" role="group" aria-label="Filter guides by topic"><button type="button" aria-pressed="true" data-tag="">All <small>${posts.length}</small></button>${tagList.map((t) => `<button type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)} <small>${posts.filter((p) => p.tags.includes(t)).length}</small></button>`).join("")}</div><span class="bl-n" id="bl-n" role="status"></span></section>
+<section class="bl-list gut" aria-label="Guides">${list}</section>${filterJs}
+${helloHtml}`,
   })
 );
 urls.push({ loc: "/blog/" });

@@ -1,39 +1,40 @@
 ---
 title: Schema JSON-LD Generator
 description: Free schema markup generator for LocalBusiness, FAQPage and Article structured data. Copy the JSON-LD and paste it into your page.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Schema generator</h1>
-  <p class="lede">Pick a type, fill in the details and copy the JSON-LD into your page.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Schema generator</span></nav>
+  <h1 class="page-title">Schema generator</h1>
+  <p class="lede">Fill in a few details and get code that explains your page to Google.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="tabs" role="group" aria-label="Schema type">
-      <button type="button" data-t="local" aria-pressed="true">LocalBusiness</button>
-      <button type="button" data-t="faq" aria-pressed="false">FAQPage</button>
-      <button type="button" data-t="article" aria-pressed="false">Article</button>
-    </div>
-    <div id="form"></div>
-    <div class="out" id="out" aria-live="polite"></div>
-    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy code</button></div>
-    <p class="ok" id="msg" role="status"></p>
-    <p class="notice">Only mark up information that is visible on the page. After adding it, test the page with Google's Rich Results Test. Schema doesn't guarantee rich results.</p>
-  </div>
-</section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Choose LocalBusiness, FAQPage or Article.</li><li>Fill in the fields. The code updates as you type.</li><li>Copy it into the head or body of the page, then test it with Google's Rich Results Test.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Only mark up content that is visible on the page.</li><li>Schema helps search engines understand a page but doesn't guarantee rich results.</li><li>Keep details like name, address and phone identical to your site and profile.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#ai-search">AI search service</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Add your details</h2><button class="tw-ex" type="button" data-tab="local" data-ex='{"f_name":"Example Plumbing","f_url":"https://example.com/","f_telephone":"(03) 5550 1234","f_street":"12 Example Street","f_city":"Melbourne","f_region":"VIC","f_postcode":"3000","f_country":"AU"}'>Try an example</button></div>
+    <div class="tabs" role="group" aria-label="Schema type"><button type="button" data-t="local" aria-pressed="true">Local business</button><button type="button" data-t="faq" aria-pressed="false">FAQ</button><button type="button" data-t="article" aria-pressed="false">Article</button></div><div id="form"></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your code</h2></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy code</button><a class="btn btn-ghost" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Test it in Google</a></div>
+    <p class="ok" id="msg" role="status"></p>
+  </div>
+</section>
+
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Choose LocalBusiness, FAQPage or Article.</li><li>Fill in the fields. The code updates as you type.</li><li>Copy it into the head or body of the page, then test it with Google's Rich Results Test.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>Only mark up content that is visible on the page.</li><li>Schema helps search engines understand a page but doesn't guarantee rich results.</li><li>Keep details like name, address and phone identical to your site and profile.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#ai-search">AI search service</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var type = "local", faqs = [{ q: "", a: "" }];
+  var vals = { local: {}, article: {} }, type = "local", faqs = [{ q: "", a: "" }];
   var forms = {
     local: [["name", "Business name"], ["url", "Website URL"], ["telephone", "Phone"], ["street", "Street address"], ["city", "City / suburb"], ["region", "State / region"], ["postcode", "Postcode"], ["country", "Country code (e.g. AU)"], ["hours", "Opening hours text (optional, e.g. Mo-Fr 09:00-17:00)"], ["sameAs", "Profile links (comma separated, optional)"]],
     article: [["headline", "Headline"], ["url", "Article URL"], ["author", "Author name"], ["published", "Date published (YYYY-MM-DD)"], ["image", "Image URL (optional)"], ["publisher", "Publisher / site name"]]
@@ -45,16 +46,15 @@ description: Free schema markup generator for LocalBusiness, FAQPage and Article
       faqs.forEach(function (f, i) {
         h += '<div class="faq-item"><div class="field"><label for="q' + i + '">Question ' + (i + 1) + '</label><input id="q' + i + '" data-i="' + i + '" data-k="q" value="' + esc(f.q) + '"></div><div class="field"><label for="a' + i + '">Answer</label><textarea id="a' + i + '" data-i="' + i + '" data-k="a">' + f.a.replace(/</g, "&lt;") + "</textarea></div></div>";
       });
-      h += '<div class="tool-actions"><button class="btn btn-ghost" id="addq" type="button" style="color:var(--blue)">Add question</button></div>';
+      h += '<div class="tool-actions"><button class="btn btn-ghost" id="addq" type="button">Add question</button></div>';
     } else {
-      h = '<div class="grid2">' + forms[type].map(function (f) { return '<div class="field"><label for="f_' + f[0] + '">' + f[1] + '</label><input id="f_' + f[0] + '" data-k="' + f[0] + '"></div>'; }).join("") + "</div>";
+      h = '<div class="grid2">' + forms[type].map(function (f) { return '<div class="field"><label for="f_' + f[0] + '">' + f[1] + '</label><input id="f_' + f[0] + '" data-k="' + f[0] + '" value="' + esc(vals[type][f[0]] || "") + '"></div>'; }).join("") + "</div>";
     }
     $("form").innerHTML = h;
     $("form").querySelectorAll("input,textarea").forEach(function (el) { el.addEventListener("input", onInput); });
     var add = $("addq"); if (add) add.addEventListener("click", function () { faqs.push({ q: "", a: "" }); draw(); });
     build();
   }
-  var vals = { local: {}, article: {} };
   function onInput(e) {
     var el = e.target;
     if (type === "faq") faqs[+el.dataset.i][el.dataset.k] = el.value; else vals[type][el.dataset.k] = el.value;
@@ -91,3 +91,4 @@ description: Free schema markup generator for LocalBusiness, FAQPage and Article
   draw();
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>

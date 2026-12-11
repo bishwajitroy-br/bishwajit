@@ -1,36 +1,36 @@
 ---
 title: Redirect Map Builder
 description: Free 301 redirect map builder for site migrations. Paste old and new URLs, check for chains, loops and duplicates, and export for Netlify, Apache or Nginx.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Redirect map builder</h1>
-  <p class="lede">Paste old and new URLs from a migration. The tool checks for common problems and writes redirect rules for your server.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Redirect map builder</span></nav>
+  <h1 class="page-title">Redirect map builder</h1>
+  <p class="lede">Moving pages? Paste old and new addresses and get redirects ready to use.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="field"><label for="map">Old URL, then new URL (one pair per line, separated by a comma, tab or space)</label>
-      <textarea id="map" style="min-height:180px" placeholder="https://old.com/about-us, https://new.com/about/&#10;/services/seo.html /services/seo/&#10;/blog/post-1 /blog/post-one/"></textarea></div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="fmt">Export format</label><select id="fmt"><option value="netlify">Netlify (_redirects)</option><option value="apache">Apache (.htaccess)</option><option value="nginx">Nginx</option></select></div>
-      <div class="field"><label for="code">Status code</label><select id="code"><option>301</option><option>302</option><option>308</option></select></div>
-    </div>
-    <div id="warn"></div>
-    <div class="out" id="out" aria-live="polite"></div>
+
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Paste your addresses</h2><button class="tw-ex" type="button" data-ex='{"map":"/about-us /about/\n/services/seo.html /services/seo/\n/blog/post-1 /blog/post-one/"}'>Try an example</button></div>
+    <div class="field"><label for="map">Old address, then new address</label><textarea id="map" style="min-height:220px" placeholder="/about-us /about/&#10;/services/seo.html /services/seo/"></textarea><p class="hint">One pair per line, split by a comma, tab or space.</p></div><div class="grid2"><div class="field"><label for="fmt">Where your site runs</label><select id="fmt"><option value="netlify">Netlify (_redirects)</option><option value="apache">Apache (.htaccess)</option><option value="nginx">Nginx</option></select></div><div class="field"><label for="code">Redirect type</label><select id="code"><option value="301">301 (permanent)</option><option value="302">302 (temporary)</option><option value="308">308 (permanent)</option></select></div></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your redirects</h2></div>
+    <div id="warn"></div><div class="out" id="out" aria-live="polite"></div>
     <div class="tool-actions"><button class="btn" id="copy" type="button">Copy rules</button></div>
     <p class="ok" id="msg" role="status"></p>
-    <p class="notice">Old URLs on the same domain are converted to paths. Rules are written exactly as listed, so always test a sample on a staging site before going live, and keep the old URLs redirecting for at least a year.</p>
   </div>
 </section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Paste old and new URLs, one pair per line.</li><li>Pick your server format and status code.</li><li>Fix any warnings, then copy the rules into your server or hosting settings.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Point each old URL straight to its final destination to avoid chains.</li><li>Test a sample on a staging site before going live.</li><li>Keep redirects in place for at least a year after a migration.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#technical">Technical audit</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Paste old and new URLs, one pair per line.</li><li>Pick your server format and status code.</li><li>Fix any warnings, then copy the rules into your server or hosting settings.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>Point each old URL straight to its final destination to avoid chains.</li><li>Test a sample on a staging site before going live.</li><li>Keep redirects in place for at least a year after a migration.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/seo-checklist/">SEO checklist</a><a href="/services/#technical">Technical audit</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -73,3 +73,4 @@ description: Free 301 redirect map builder for site migrations. Paste old and ne
   build();
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>

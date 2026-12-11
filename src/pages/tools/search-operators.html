@@ -1,49 +1,36 @@
 ---
 title: Google Search Operator Builder
 description: Free tool to build Google search queries with site:, inurl:, intitle:, filetype: and exact-match operators. Copy or open the query in Google.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Search operator builder</h1>
-  <p class="lede">Fill in what you know. The query builds as you type.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Search operator builder</span></nav>
+  <h1 class="page-title">Search operator builder</h1>
+  <p class="lede">Build a smarter Google search without learning the symbols.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="grid2">
-      <div class="field"><label for="site">site: (domain or path)</label><input id="site" placeholder="example.com/blog"></div>
-      <div class="field"><label for="kw">Keyword or exact phrase</label><input id="kw" placeholder="technical seo"></div>
-      <div class="field"><label for="intitle">intitle:</label><input id="intitle" placeholder="guide"></div>
-      <div class="field"><label for="inurl">inurl:</label><input id="inurl" placeholder="blog"></div>
-      <div class="field"><label for="ft">filetype:</label>
-        <select id="ft"><option value="">Any</option><option>pdf</option><option>xlsx</option><option>docx</option><option>pptx</option><option>csv</option></select></div>
-      <div class="field"><label for="ex">Exclude words (comma separated)</label><input id="ex" placeholder="jobs, news"></div>
-    </div>
-    <div class="field"><label><input type="checkbox" id="exact" style="width:auto;margin-right:8px">Wrap the keyword in quotes (exact match)</label></div>
+
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Say what to find</h2></div>
+    <div class="field"><p class="tw-l">Start with an idea</p><div id="presets" class="tw-chips"></div></div><div class="grid2"><div class="field"><label for="site">On this website <code>site:</code></label><input id="site" placeholder="example.com"></div><div class="field"><label for="kw">Keyword or phrase</label><input id="kw" placeholder="technical seo"></div><div class="field"><label for="intitle">Word in the title <code>intitle:</code></label><input id="intitle" placeholder="guide"></div><div class="field"><label for="inurl">Word in the address <code>inurl:</code></label><input id="inurl" placeholder="blog"></div><div class="field"><label for="ft">File type <code>filetype:</code></label><select id="ft"><option value="">Any</option><option>pdf</option><option>xlsx</option><option>docx</option><option>pptx</option><option>csv</option></select></div><div class="field"><label for="ex">Leave out these words <code>-</code></label><input id="ex" placeholder="jobs, news"></div></div><div class="field"><label class="tw-ck"><input type="checkbox" id="exact">Match the keyword exactly</label></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your Google search</h2></div>
     <div class="out" id="out" aria-live="polite">Your query will appear here.</div>
-    <div class="tool-actions">
-      <button class="btn" id="copy" type="button">Copy query</button>
-      <a class="btn btn-ghost" id="go" href="#" target="_blank" rel="noopener" style="color:var(--blue)">Search on Google</a>
-      <button class="btn btn-ghost" id="clear" type="button" style="color:var(--blue)">Clear</button>
-    </div>
+    <div class="tool-actions"><a class="btn" id="go" href="#" target="_blank" rel="noopener">Search on Google</a><button class="btn btn-ghost" id="copy" type="button">Copy</button><button class="btn btn-ghost" id="clear" type="button">Clear</button></div>
     <p class="ok" id="msg" role="status"></p>
   </div>
+</section>
 
-  <div class="prose" style="margin-top:40px">
-    <h2>Quick presets</h2>
-    <p>Click a preset to fill the form. Replace <code>example.com</code> with your domain.</p>
-    <p id="presets"></p>
-    <p>New to operators? Read <a href="/blog/google-search-operators-for-seo/">Google search operators every SEO should know</a>.</p>
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Type the domain you want to check into <strong>site:</strong>.</li><li>Add a keyword, a word to find in the title or URL, or a file type.</li><li>Copy the query or open it in Google.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>Operators are a quick check, not a complete picture. Use Search Console for official data.</li><li>Google doesn't guarantee operator results are complete.</li><li>Quotes make an exact match and a minus sign excludes a word.</li></ul></div>
   </div>
 </section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Type the domain you want to check into <strong>site:</strong>.</li><li>Add a keyword, a word to find in the title or URL, or a file type.</li><li>Copy the query or open it in Google.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Operators are a quick check, not a complete picture. Use Search Console for official data.</li><li>Google doesn't guarantee operator results are complete.</li><li>Quotes make an exact match and a minus sign excludes a word.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/blog/google-search-operators-for-seo/">Read the guide</a><a href="/tools/serp-preview/">Title checker</a><a href="/tools/seo-checklist/">SEO checklist</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/blog/google-search-operators-for-seo/">Read the guide</a><a href="/tools/serp-preview/">Title checker</a><a href="/tools/seo-checklist/">SEO checklist</a></nav>
 
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -80,11 +67,10 @@ description: Free tool to build Google search queries with site:, inurl:, intitl
   ];
   presets.forEach(function (p) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "btn btn-ghost"; b.textContent = p[0]; b.style.cssText = "color:var(--blue);margin:0 8px 8px 0;padding:8px 14px";
+    b.type = "button"; b.className = "tw-chip"; b.textContent = p[0];
     b.addEventListener("click", function () {
       Object.keys(f).forEach(function (k) { if (f[k].type === "checkbox") f[k].checked = !!p[1][k]; else f[k].value = p[1][k] || ""; });
       build();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     });
     $("presets").appendChild(b);
   });

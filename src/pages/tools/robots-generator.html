@@ -1,38 +1,36 @@
 ---
 title: robots.txt Generator
 description: Free robots.txt generator. Add disallow and allow rules, a sitemap URL and optional AI crawler blocks, then copy or download the file.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">robots.txt generator</h1>
-  <p class="lede">Build a clean robots.txt file in a minute. Nothing leaves your browser.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">robots.txt generator</span></nav>
+  <h1 class="page-title">robots.txt generator</h1>
+  <p class="lede">Tell search engines and AI bots which parts of your site to skip.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="field"><label for="dis">Disallow (one path per line)</label><textarea id="dis" placeholder="/admin/&#10;/cart/&#10;/search"></textarea><p class="hint">Paths crawlers should not visit, for example /admin/. Leave blank to allow everything.</p></div>
-    <div class="field"><label for="alw">Allow exceptions (optional, one path per line)</label><textarea id="alw" placeholder="/admin/public/"></textarea></div>
-    <div class="field"><label for="sm">Sitemap URL(s) (one per line)</label><textarea id="sm" placeholder="https://example.com/sitemap.xml" style="min-height:70px"></textarea></div>
-    <div class="field"><label>Block AI training and search crawlers (optional)</label>
-      <div class="grid2" id="bots" style="margin-top:6px"></div>
-      <p class="hint">Blocking these is your choice. It may affect whether AI tools can use your content.</p></div>
-    <div class="out" id="out" aria-live="polite"></div>
-    <div class="tool-actions">
-      <button class="btn" id="copy" type="button">Copy</button>
-      <button class="btn btn-ghost" id="dl" type="button">Download robots.txt</button>
-    </div>
-    <p class="ok" id="msg" role="status"></p>
-    <p class="notice">robots.txt asks well-behaved crawlers not to crawl a path. It is not security, and a blocked page can still appear in search if other sites link to it. To keep a page out of results, use a noindex tag or password protection.</p>
-  </div>
-</section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>List the paths you want crawlers to stay out of, one per line.</li><li>Add your sitemap URL and any optional AI crawler blocks.</li><li>Copy the text or download it, then upload it to your site's root as robots.txt.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>robots.txt is a request, not security. Don't use it to hide private pages.</li><li>A blocked page can still appear in results if other sites link to it. Use noindex to keep a page out.</li><li>Never block the CSS or JavaScript files that pages need to render.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/seo-checklist/">SEO checklist</a><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Choose your rules</h2><button class="tw-ex" type="button" data-ex='{"dis":"/admin/\n/cart/","alw":"/admin/public/","sm":"https://example.com/sitemap.xml"}'>Try an example</button></div>
+    <div class="field"><label for="dis">Pages to skip</label><textarea id="dis" style="min-height:100px" placeholder="/admin/&#10;/cart/"></textarea><p class="hint">One per line. Leave blank to allow everything.</p></div><div class="field"><label for="alw">Exceptions (optional)</label><textarea id="alw" style="min-height:64px" placeholder="/admin/public/"></textarea></div><div class="field"><label for="sm">Sitemap address</label><textarea id="sm" style="min-height:64px" placeholder="https://example.com/sitemap.xml"></textarea></div><div class="field" role="group" aria-labelledby="botl"><p class="tw-l" id="botl">Block AI bots (optional)</p><div class="grid2" id="bots"></div><p class="hint">Blocking these may stop AI tools using your content.</p></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your robots.txt</h2></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy</button><button class="btn btn-ghost" id="dl" type="button">Download file</button></div>
+    <p class="ok" id="msg" role="status"></p>
+  </div>
+</section>
+
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>List the paths you want crawlers to stay out of, one per line.</li><li>Add your sitemap URL and any optional AI crawler blocks.</li><li>Copy the text or download it, then upload it to your site's root as robots.txt.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>robots.txt is a request, not security. Don't use it to hide private pages.</li><li>A blocked page can still appear in results if other sites link to it. Use noindex to keep a page out.</li><li>Never block the CSS or JavaScript files that pages need to render.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/tools/seo-checklist/">SEO checklist</a><a href="/blog/technical-seo-basics/">Technical SEO basics</a><a href="/blog/get-cited-in-ai-answers/">AI answers guide</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -68,3 +66,4 @@ description: Free robots.txt generator. Add disallow and allow rules, a sitemap 
   build();
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>

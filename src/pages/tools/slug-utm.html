@@ -1,47 +1,50 @@
 ---
 title: URL Slug and UTM Link Generator
 description: Free tool to turn page titles into clean URL slugs and to build UTM-tagged campaign links for GA4 tracking.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Slug &amp; UTM generator</h1>
-  <p class="lede">Two small helpers: clean URL slugs and tagged campaign links.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Slug &amp; UTM generator</span></nav>
+  <h1 class="page-title">Slug &amp; UTM generator</h1>
+  <p class="lede">Make tidy page addresses and links you can track.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <h2 class="poster" style="font-size:2.2rem;color:var(--blue)">URL slug</h2>
-    <div class="field" style="margin-top:14px"><label for="ttl">Page title or phrase</label><input id="ttl" placeholder="10 Local SEO Tips for Small Businesses!"></div>
-    <div class="field"><label><input type="checkbox" id="stop" style="width:auto;margin-right:8px" checked>Remove common stop words (a, the, of, for…)</label></div>
+
+<h2 class="tw-sub gut">Tidy page address</h2>
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Type your page title</h2><button class="tw-ex" type="button" data-ex='{"ttl":"10 Local SEO Tips for Small Businesses!"}'>Try an example</button></div>
+    <div class="field"><label for="ttl">Page title</label><input id="ttl" placeholder="10 Local SEO Tips for Small Businesses!"></div><div class="field"><label class="tw-ck"><input type="checkbox" id="stop" checked>Drop small words (a, the, of)</label></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your address</h2></div>
     <div class="out" id="slug" aria-live="polite">your-slug-appears-here</div>
-    <div class="tool-actions"><button class="btn" id="cs" type="button">Copy slug</button></div>
+    <div class="tool-actions"><button class="btn" id="cs" type="button">Copy address</button></div>
     <p class="ok" id="m1" role="status"></p>
   </div>
-
-  <div class="panel">
-    <h2 class="poster" style="font-size:2.2rem;color:var(--blue)">UTM link</h2>
-    <div class="field" style="margin-top:14px"><label for="u">Page URL</label><input id="u" type="url" placeholder="https://example.com/offer/"></div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="us">Source (required)</label><input id="us" placeholder="newsletter"></div>
-      <div class="field"><label for="um">Medium (required)</label><input id="um" placeholder="email"></div>
-      <div class="field"><label for="uc">Campaign (required)</label><input id="uc" placeholder="spring_sale"></div>
-      <div class="field"><label for="ut">Term</label><input id="ut"></div>
-      <div class="field"><label for="uco">Content</label><input id="uco"></div>
-    </div>
-    <p class="hint">Keep naming lowercase and consistent, so GA4 doesn't split the same source into several rows.</p>
+</section>
+<h2 class="tw-sub gut">Trackable link</h2>
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Describe your link</h2><button class="tw-ex" type="button" data-ex='{"u":"https://example.com/offer/","us":"newsletter","um":"email","uc":"spring_sale"}'>Try an example</button></div>
+    <div class="field"><label for="u">Page you are sharing</label><input id="u" placeholder="https://example.com/offer/" type="url"></div><div class="grid2"><div class="field"><label for="us">Where is it posted? <code>source</code></label><input id="us" placeholder="newsletter"></div><div class="field"><label for="um">What kind of link? <code>medium</code></label><input id="um" placeholder="email"></div><div class="field"><label for="uc">Campaign name <code>campaign</code></label><input id="uc" placeholder="spring_sale"></div><div class="field"><label for="ut">Term (optional)</label><input id="ut"></div><div class="field"><label for="uco">Content (optional)</label><input id="uco"></div></div><p class="hint">Use lowercase, and the same names each time.</p>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your link</h2></div>
     <div class="out" id="link" aria-live="polite">Fill in the URL, source, medium and campaign.</div>
     <div class="tool-actions"><button class="btn" id="cl" type="button">Copy link</button></div>
     <p class="ok" id="m2" role="status"></p>
   </div>
 </section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Type a page title to get a clean, lowercase slug.</li><li>Tick the option to drop common words if you want shorter URLs.</li><li>For campaigns, enter the URL plus source, medium and campaign, then copy the tagged link.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Keep slugs short, readable and permanent. Changing them later needs redirects.</li><li>Use lowercase and consistent names in UTMs, or GA4 splits one source into several rows.</li><li>Don't use UTMs on internal links. They can overwrite the real traffic source.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/redirect-mapper/">Redirect builder</a><a href="/tools/serp-preview/">Title checker</a><a href="/tools/seo-checklist/">SEO checklist</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Type a page title to get a clean, lowercase slug.</li><li>Tick the option to drop common words if you want shorter URLs.</li><li>For campaigns, enter the URL plus source, medium and campaign, then copy the tagged link.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>Keep slugs short, readable and permanent. Changing them later needs redirects.</li><li>Use lowercase and consistent names in UTMs, or GA4 splits one source into several rows.</li><li>Don't use UTMs on internal links. They can overwrite the real traffic source.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/tools/redirect-mapper/">Redirect builder</a><a href="/tools/serp-preview/">Title checker</a><a href="/tools/seo-checklist/">SEO checklist</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -73,3 +76,4 @@ description: Free tool to turn page titles into clean URL slugs and to build UTM
   $("cl").addEventListener("click", function () { copy(utm(), "m2"); });
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>

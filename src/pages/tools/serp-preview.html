@@ -1,38 +1,34 @@
 ---
 title: Title Tag and Meta Description Checker
 description: Free tool to check title tag and meta description length and pixel width, with a Google-style search result preview for desktop and mobile.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Title &amp; meta checker</h1>
-  <p class="lede">Type your title and description to see the length, pixel width and how it may look in Google.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Title &amp; meta checker</span></nav>
+  <h1 class="page-title">Title &amp; meta checker</h1>
+  <p class="lede">See how your page may look in Google, and whether the text fits.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="field"><label for="url">Page URL</label><input id="url" value="https://example.com/services/seo/"></div>
-    <div class="field"><label for="title">Title tag</label><input id="title" placeholder="Technical SEO Services | Example Co">
-      <div class="meter"><i id="tm"></i></div><p class="count" id="tc"></p></div>
-    <div class="field"><label for="desc">Meta description</label><textarea id="desc" placeholder="Describe the page in a sentence or two."></textarea>
-      <div class="meter"><i id="dm"></i></div><p class="count" id="dc"></p></div>
-    <div class="tabs" role="group" aria-label="Preview type">
-      <button type="button" id="bd" aria-pressed="true">Desktop</button>
-      <button type="button" id="bm" aria-pressed="false">Mobile</button>
-    </div>
-    <div class="serp" id="serp">
-      <div class="u" id="su"></div><div class="t" id="st"></div><div class="d" id="sd"></div>
-    </div>
-    <p class="notice">Google decides what to show and may rewrite titles and descriptions. Pixel limits are estimates: about 580px for titles and about 920px (desktop) or 680px (mobile, two lines) for descriptions. Use this as a guide, not a rule.</p>
-  </div>
-</section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Paste or type your page URL, title and meta description.</li><li>Watch the length and pixel bars. Red means it's likely to be cut off.</li><li>Switch between desktop and mobile previews.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>Google may rewrite titles and descriptions, so treat this as a guide.</li><li>Pixel width matters more than character count, because letters differ in width.</li><li>Write for people first. Include your main topic early in the title.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/search-operators/">Search operators</a><a href="/tools/seo-checklist/">SEO checklist</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw gut tw-wide">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Type your text</h2><button class="tw-ex" type="button" data-ex='{"title":"Emergency Plumber in Melbourne | Example Plumbing","desc":"Burst pipe or blocked drain? Our licensed plumbers cover all of Melbourne, day and night. Call for a clear quote before we start."}'>Try an example</button></div>
+    <div class="field"><label for="title">Page title</label><input id="title" placeholder="Emergency Plumber in Melbourne"><div class="meter"><i id="tm"></i></div><p class="count" id="tc"></p></div><div class="field"><label for="desc">Description</label><textarea id="desc" style="min-height:110px" placeholder="Describe the page in a sentence or two."></textarea><div class="meter"><i id="dm"></i></div><p class="count" id="dc"></p></div><div class="field"><label for="url">Page address</label><input id="url" value="https://example.com/services/"></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>How it may look</h2></div>
+    <div class="tabs" role="group" aria-label="Preview type"><button type="button" id="bd" aria-pressed="true">Desktop</button><button type="button" id="bm" aria-pressed="false">Mobile</button></div><div class="serp" id="serp"><div class="u" id="su"></div><div class="t" id="st"></div><div class="d" id="sd"></div></div><p class="hint">A bar turns red when the text will probably be cut off. Google may still rewrite it.</p>
+  </div>
+</section>
+
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Paste or type your page URL, title and meta description.</li><li>Watch the length and pixel bars. Red means it's likely to be cut off.</li><li>Switch between desktop and mobile previews.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>Google may rewrite titles and descriptions, so treat this as a guide.</li><li>Pixel width matters more than character count, because letters differ in width.</li><li>Write for people first. Include your main topic early in the title.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/tools/slug-utm/">Slug generator</a><a href="/tools/search-operators/">Search operators</a><a href="/tools/seo-checklist/">SEO checklist</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -63,3 +59,4 @@ description: Free tool to check title tag and meta description length and pixel 
   render();
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>

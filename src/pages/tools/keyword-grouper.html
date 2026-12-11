@@ -1,45 +1,43 @@
 ---
 title: Keyword Grouping Tool
 description: Free keyword grouping tool. Paste a keyword list and group it by shared words to plan pages and content clusters. Copy the result as a table.
+class: inner
 ---
-<section class="page-head gut">
-  <p class="tag"><a href="/tools/">&larr; Free tools</a></p>
-  <h1 class="poster page-title">Keyword grouper</h1>
-  <p class="lede">Paste a keyword list and get quick groups based on the words they share. Handy for a first pass at page and content clusters.</p>
+<section class="page-head gut tw-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a><span>/</span><span aria-current="page">Keyword grouper</span></nav>
+  <h1 class="page-title">Keyword grouper</h1>
+  <p class="lede">Paste a long keyword list and see which ones belong together.</p>
 </section>
-<section class="gut section tool" style="padding-top:8px">
-  <div class="panel" style="margin-top:0">
-    <div class="field"><label for="kw">Keywords (one per line)</label><textarea id="kw" style="min-height:200px" placeholder="local seo services&#10;local seo melbourne&#10;seo audit checklist&#10;technical seo audit&#10;google business profile tips"></textarea></div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="min">Minimum keywords per group</label><select id="min"><option>2</option><option>3</option><option>4</option></select></div>
-      <div class="field"><label for="stem">Treat plurals as the same word</label><select id="stem"><option value="1">Yes</option><option value="0">No</option></select></div>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div id="res"></div>
-    <div class="tool-actions">
-      <button class="btn" id="copy" type="button">Copy as table (TSV)</button>
-      <button class="btn btn-ghost" id="clear" type="button">Clear</button>
-    </div>
-    <p class="ok" id="msg" role="status"></p>
-    <p class="notice">This groups by shared words, not by search intent. Always check the groups against the live search results before deciding how many pages you need.</p>
-  </div>
-</section>
-<section class="gut section tool guide">
-  <div class="two">
-    <div class="gcard reveal"><h2>How to use it</h2><ol><li>Paste your keywords, one per line.</li><li>Choose the minimum group size and whether plurals count as the same word.</li><li>Review the groups and copy them as a table into Sheets or Excel.</li></ol></div>
-    <div class="gcard reveal"><h2>Good to know</h2><ul><li>It groups by shared words, not by search intent. Always check the live results.</li><li>Keywords in one group may still need separate pages if the intent differs.</li><li>Very short lists give few groups. Try 50 or more keywords.</li></ul></div>
-  </div>
-  <div class="related-tools"><span class="tag" style="align-self:center">Related</span><a href="/services/#content">Content strategy</a><a href="/tools/search-operators/">Search operators</a><a href="/blog/">More guides</a></div>
-</section>
-<section class="section gut" style="padding-top:0"><div class="band reveal"><h2>Need a hand with your own SEO?</h2><p>The tools are free. If you'd like an expert look at your site, tell me about your goals and I'll suggest the simplest next step.</p><a class="btn" href="/contact/">Get in touch</a></div></section>
 
+<section class="tw gut">
+  <div class="panel tw-in">
+    <div class="tw-h"><h2><i>1</i>Paste your keywords</h2><button class="tw-ex" type="button" data-ex='{"kw":"local seo services\nlocal seo melbourne\nlocal seo checklist\ntechnical seo audit\nseo audit checklist\nseo audit cost\ngoogle business profile tips\ngoogle business profile setup"}'>Try an example</button></div>
+    <div class="field"><label for="kw">One keyword per line</label><textarea id="kw" style="min-height:240px" placeholder="local seo services&#10;local seo melbourne&#10;seo audit checklist"></textarea></div><div class="grid2"><div class="field"><label for="min">Smallest group size</label><select id="min"><option>2</option><option>3</option><option>4</option></select></div><div class="field"><label for="stem">Count plurals as one word</label><select id="stem"><option value="1">Yes</option><option value="0">No</option></select></div></div>
+  </div>
+  <div class="panel tw-out">
+    <div class="tw-h"><h2><i>2</i>Your groups</h2></div>
+    <p class="count" id="count" aria-live="polite"></p><div id="res" data-empty="Your groups will show here."></div>
+    <div class="tool-actions"><button class="btn" id="copy" type="button">Copy for Sheets or Excel</button><button class="btn btn-ghost" id="clear" type="button">Clear</button></div>
+    <p class="ok" id="msg" role="status"></p>
+  </div>
+</section>
+
+<section class="tw-guide gut">
+  <div class="panel">
+    <div><h2>How to use it</h2><ol><li>Paste your keywords, one per line.</li><li>Choose the minimum group size and whether plurals count as the same word.</li><li>Review the groups and copy them as a table into Sheets or Excel.</li></ol></div>
+    <div><h2>Good to know</h2><ul><li>It groups by shared words, not by search intent. Always check the live results.</li><li>Keywords in one group may still need separate pages if the intent differs.</li><li>Very short lists give few groups. Try 50 or more keywords.</li></ul></div>
+  </div>
+</section>
+<nav class="tw-next gut" aria-label="Related pages"><span>Try next</span><a href="/services/#content">Content strategy</a><a href="/tools/search-operators/">Search operators</a><a href="/blog/">More guides</a></nav>
+
+{{HELLO}}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var STOP = "a an and are as at be best by can do for from how in is it near of on or the to what when where which with your you me my".split(" ");
   var rows = [];
   function tok(s, stem) {
-    return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) { return w && STOP.indexOf(w) < 0; }).map(function (w) { return stem && w.length > 3 ? w.replace(/(ies)$/, "y").replace(/s$/, "") : w; });
+    return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) { return w && STOP.indexOf(w) < 0; }).map(function (w) { return stem && w.length > 3 ? w.replace(/(ies)$/, "y").replace(/([^s])s$/, "$1") : w; });
   }
   function run() {
     var stem = $("stem").value === "1", min = +$("min").value;
@@ -84,3 +82,4 @@ description: Free keyword grouping tool. Paste a keyword list and group it by sh
   run();
 })();
 </script>
+<script>document.querySelectorAll("[data-ex]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab)document.querySelector('[data-t="'+b.dataset.tab+'"]').click();var o=JSON.parse(b.dataset.ex),ks=Object.keys(o).filter(function(k){return document.getElementById(k)});if(ks.some(function(k){var v=document.getElementById(k).value;return v&&v!==o[k]})&&!confirm("Replace what you typed with the example?"))return;ks.forEach(function(k){var e=document.getElementById(k);e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}))})})});</script>
